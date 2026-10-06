@@ -1,0 +1,34 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from app.database import Base, get_engine
+from app.routes.documents import router as documents_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=get_engine())
+    yield
+
+
+app = FastAPI(
+    title="MITA AI Knowledge Assistant",
+    version="0.1.0",
+    lifespan=lifespan,
+)
+
+app.include_router(documents_router)
+
+
+@app.get("/")
+def read_root() -> dict[str, str]:
+    return {
+        "application": "MITA AI Knowledge Assistant",
+        "version": "0.1.0",
+    }
+
+
+@app.get("/health")
+def read_health() -> dict[str, str]:
+    return {"status": "healthy"}
