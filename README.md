@@ -1,7 +1,8 @@
 # MITA AI Knowledge Assistant
 
-A FastAPI backend for managing MITA course document metadata, persisted in PostgreSQL.
-The current version supports metadata records only; it does not ingest or process document files.
+A FastAPI backend for managing MITA course document metadata and ingesting course PDFs.
+Uploaded PDFs are stored locally, and their page text and original page numbers are
+persisted in PostgreSQL for future use.
 
 ## Current architecture
 
@@ -19,6 +20,8 @@ SQLAlchemy maps document metadata to database records, and PostgreSQL stores tho
 - Pydantic
 - SQLAlchemy
 - PostgreSQL with the Psycopg driver
+- PyMuPDF for PDF text extraction
+- `python-multipart` for multipart file uploads
 - `python-dotenv` for loading `.env`
 - Pytest and HTTPX for automated tests
 
@@ -28,16 +31,19 @@ SQLAlchemy maps document metadata to database records, and PostgreSQL stores tho
 app/
   main.py                 FastAPI application, startup, and root/health endpoints
   database.py             DATABASE_URL configuration, SQLAlchemy engine, and sessions
-  models.py               SQLAlchemy Document model
+  models.py               SQLAlchemy Document and DocumentPage models
+  pdf_utils.py            PDF validation and page-by-page text extraction
   schemas.py              Pydantic document request and response schemas
   routes/
-    documents.py          Document metadata REST endpoints
+    documents.py          Document CRUD and PDF upload endpoints
 tests/
   test_main.py            Root and health endpoint tests
   test_documents.py       Document API tests using an isolated SQLite test database
+  test_document_upload.py PDF upload, extraction, persistence, and M1 regression tests
 .env.example              Example database URL with credential placeholders
 requirements.txt           Python dependencies
 README.md                  Project setup, API, and roadmap
+uploads/                    Original uploaded PDFs (created automatically and ignored by Git)
 ```
 
 ## Local setup
@@ -92,7 +98,37 @@ uvicorn app.main:app --reload
 The API runs at `http://127.0.0.1:8000`. Interactive Swagger documentation is at
 `http://127.0.0.1:8000/docs`.
 
-The `documents` table is created automatically when the application starts.
+The `documents` and `document_pages` tables are created automatically when the
+application starts. SQLAlchemy `create_all()` creates missing tables but does not
+alter an existing PostgreSQL table. For an existing database, add the nullable
+`storage_path` column before running this version:
+
+```sql
+ALTER TABLE documents ADD COLUMN storage_path VARCHAR;
+```
+
+The column is nullable so existing metadata-only CRUD records remain valid. For
+documents uploaded by the previous M2 implementation, you can preserve their existing
+file paths and recover the sanitized filename with this optional backfill:
+
+```sql
+BEGIN;
+
+UPDATE documents
+SET storage_path = filename,
+    filename = regexp_replace(filename, '^uploads/[0-9a-f]{32}_', '')
+WHERE filename ~ '^uploads/[0-9a-f]{32}_.+\.pdf$';
+
+SELECT id, filename, storage_path
+FROM documents
+WHERE storage_path IS NOT NULL;
+```
+
+Review the selected rows and confirm their local files exist, then run `COMMIT`; run
+`ROLLBACK` instead if the backfill is not correct. The previous implementation
+sanitized filenames, so their exact original spelling cannot always be recovered.
+New uploads store the uploaded basename in `filename` and the generated relative file
+location in `storage_path`.
 
 ## Current API endpoints
 
@@ -104,6 +140,13 @@ The `documents` table is created automatically when the application starts.
 | `GET` | `/documents` | Lists course document metadata. |
 | `GET` | `/documents/{id}` | Retrieves a document metadata record by ID. |
 | `DELETE` | `/documents/{id}` | Deletes a document metadata record by ID. |
+| `POST` | `/documents/upload` | Accepts a PDF and course metadata as multipart form fields, saves the PDF under `uploads/`, and persists extracted text for each original page number. |
+
+For `POST /documents/upload`, send a `file` PDF and the `title`, `course`, `semester`,
+and `document_type` form fields. The response includes the document metadata and
+relative path to the locally stored upload. Non-PDF and unreadable/corrupted PDF
+files are rejected. PDF validation and text extraction happen before persistence;
+document and page records are written in one database transaction.
 
 ## Run tests
 
@@ -113,13 +156,14 @@ With `.venv` activated, run:
 python -m pytest
 ```
 
-The 7 automated tests currently pass. The document API tests use an isolated SQLite
-database and do not require a running PostgreSQL server.
+The automated tests use isolated SQLite databases and do not require a running
+PostgreSQL server. They cover the existing M1 endpoints as well as PDF upload,
+page-by-page text extraction, metadata and page persistence, and invalid file rejection.
 
 ## Roadmap
 
 - **M1 Backend & Database — Complete**
-- **M2 Document Ingestion — Next**
+- **M2 Document Ingestion — In progress**
 - **M3 Docker**
 - **M4 LLM Integration**
 - **M5 RAG**

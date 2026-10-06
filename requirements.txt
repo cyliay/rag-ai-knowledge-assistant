@@ -6,3 +6,5 @@ SQLAlchemy
 psycopg[binary]
 pydantic
 python-dotenv
+PyMuPDF
+python-multipart

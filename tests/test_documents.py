@@ -51,6 +51,7 @@ def test_create_and_list_documents(client: TestClient) -> None:
     created_document = create_response.json()
     assert created_document["id"] == 1
     assert created_document["created_at"]
+    assert created_document["storage_path"] is None
     assert {
         key: created_document[key] for key in document_data
     } == document_data
