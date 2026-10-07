@@ -85,7 +85,8 @@ Copy the example file to `.env`:
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and set `DATABASE_URL` to your PostgreSQL connection string. Replace the
+Edit `.env` and set `DATABASE_URL` to your PostgreSQL connection string. For a server
+running directly on your computer, use `localhost` as the database host. Replace the
 example username and password placeholders with your local PostgreSQL credentials.
 Do not commit `.env` or put real credentials in `.env.example`.
 
@@ -129,6 +130,36 @@ Review the selected rows and confirm their local files exist, then run `COMMIT`;
 sanitized filenames, so their exact original spelling cannot always be recovered.
 New uploads store the uploaded basename in `filename` and the generated relative file
 location in `storage_path`.
+
+## Run with Docker Compose
+
+Docker and the Docker Compose plugin are required. From the project root, create your
+local environment file from the example and set matching PostgreSQL credentials in
+`POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB`. Set `DATABASE_URL` to use
+those credentials and the hostname `db`:
+
+```text
+DATABASE_URL=postgresql+psycopg://YOUR_USERNAME:YOUR_PASSWORD@db:5432/mita_ai
+```
+
+The `db` hostname is the Compose service name and resolves between containers. Do not
+use `localhost` in the API container's database URL: inside that container,
+`localhost` refers to the API container itself. For direct local development outside
+Docker, a database URL can instead use `localhost`.
+
+Build the API image and start both services:
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env and replace the placeholders with local values.
+docker compose up --build
+```
+
+Compose waits for PostgreSQL's health check before starting the API. The API is
+available at `http://127.0.0.1:8000`, with Swagger at `http://127.0.0.1:8000/docs`.
+PostgreSQL is not published to the host. PostgreSQL data and uploaded PDFs persist in
+the named `postgres_data` and `uploads_data` volumes across container recreation.
+Stop the services with `docker compose down`; this keeps both volumes.
 
 ## Current API endpoints
 
