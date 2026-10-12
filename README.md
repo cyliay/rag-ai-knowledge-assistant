@@ -2,7 +2,8 @@
 
 A FastAPI backend for managing MITA course document metadata and ingesting course PDFs.
 Uploaded PDFs are stored locally, and their page text and original page numbers are
-persisted in PostgreSQL for future use.
+persisted in PostgreSQL for future use. The current M4 milestone also provides a
+provider-independent LLM service interface with Groq as its first provider.
 
 ## Current architecture
 
@@ -12,6 +13,8 @@ FastAPI → Pydantic → SQLAlchemy → PostgreSQL
 
 FastAPI serves the REST API, Pydantic validates request data and formats responses,
 SQLAlchemy maps document metadata to database records, and PostgreSQL stores those records.
+The `/ask` endpoint uses a small provider-independent LLM service interface, currently
+implemented with the official Groq Python SDK.
 
 ## Technology stack
 
@@ -22,6 +25,7 @@ SQLAlchemy maps document metadata to database records, and PostgreSQL stores tho
 - PostgreSQL with the Psycopg driver
 - PyMuPDF for PDF text extraction
 - `python-multipart` for multipart file uploads
+- Groq Python SDK for LLM API calls
 - `python-dotenv` for loading `.env`
 - Pytest and HTTPX for automated tests
 
@@ -34,9 +38,14 @@ app/
   models.py               SQLAlchemy Document and DocumentPage models
   pdf_utils.py            PDF validation and page-by-page text extraction
   schemas.py              Pydantic document request and response schemas
+  services/
+    llm.py                Provider-independent LLM interface and provider selection
+    groq_provider.py      Groq SDK integration and upstream error handling
   routes/
+    ask.py                Validated LLM question endpoint
     documents.py          Document CRUD and PDF upload endpoints
 tests/
+  test_ask.py             Mocked LLM endpoint, provider, and configuration tests
   test_main.py            Root and health endpoint tests
   test_documents.py       Document API tests using an isolated SQLite test database
   test_document_upload.py PDF upload, extraction, persistence, and M1 regression tests
@@ -88,7 +97,10 @@ Copy-Item .env.example .env
 Edit `.env` and set `DATABASE_URL` to your PostgreSQL connection string. For a server
 running directly on your computer, use `localhost` as the database host. Replace the
 example username and password placeholders with your local PostgreSQL credentials.
-Do not commit `.env` or put real credentials in `.env.example`.
+Set `LLM_PROVIDER=groq`, `GROQ_API_KEY` to your Groq API key, and `LLM_MODEL` to the
+model name (the example uses `openai/gpt-oss-120b`). The API key is read from the
+environment and is never included in responses. Do not commit `.env` or put real
+credentials in `.env.example`.
 
 ### Run the FastAPI server
 
@@ -159,7 +171,10 @@ Compose waits for PostgreSQL's health check before starting the API. The API is
 available at `http://127.0.0.1:8000`, with Swagger at `http://127.0.0.1:8000/docs`.
 PostgreSQL is not published to the host. PostgreSQL data and uploaded PDFs persist in
 the named `postgres_data` and `uploads_data` volumes across container recreation.
-Stop the services with `docker compose down`; this keeps both volumes.
+The API service receives the LLM settings from the same `.env` file. If
+`GROQ_API_KEY` is unset, the API and document endpoints still start normally, but
+`POST /ask` returns HTTP 503 until Groq is configured. Stop the services with
+`docker compose down`; this keeps both volumes.
 
 ## Current API endpoints
 
@@ -172,12 +187,45 @@ Stop the services with `docker compose down`; this keeps both volumes.
 | `GET` | `/documents/{id}` | Retrieves a document metadata record by ID. |
 | `DELETE` | `/documents/{id}` | Deletes a document metadata record by ID. |
 | `POST` | `/documents/upload` | Accepts a PDF and course metadata as multipart form fields, saves the PDF under `uploads/`, and persists extracted text for each original page number. |
+| `POST` | `/ask` | Sends a validated question to the configured LLM provider and returns the answer, provider, and model. |
 
 For `POST /documents/upload`, send a `file` PDF and the `title`, `course`, `semester`,
 and `document_type` form fields. The response includes the document metadata and
 relative path to the locally stored upload. Non-PDF and unreadable/corrupted PDF
 files are rejected. PDF validation and text extraction happen before persistence;
 document and page records are written in one database transaction.
+
+### Ask the LLM
+
+With Groq configured in `.env`, submit a JSON request:
+
+```http
+POST /ask
+Content-Type: application/json
+```
+
+```json
+{
+  "question": "What is MITA?"
+}
+```
+
+The successful response includes the generated answer and the provider/model used:
+
+```json
+{
+  "answer": "…",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b"
+}
+```
+
+Questions must contain non-whitespace text and be no longer than 4,000 characters.
+Provider rate limits return HTTP 429, timeouts return HTTP 504, and other upstream
+failures return HTTP 502. Missing provider configuration returns HTTP 503 without
+preventing the existing health and document endpoints from operating. SDK retries are
+disabled to avoid hidden repeated requests. This endpoint answers the submitted
+question directly; document retrieval and RAG are not implemented.
 
 ## Run tests
 
@@ -187,16 +235,17 @@ With `.venv` activated, run:
 python -m pytest
 ```
 
-The automated tests use isolated SQLite databases and do not require a running
-PostgreSQL server. They cover the existing M1 endpoints as well as PDF upload,
-page-by-page text extraction, metadata and page persistence, and invalid file rejection.
+The automated tests use isolated SQLite databases and mocked LLM responses; they do not
+make real Groq API calls or require a running PostgreSQL server. They cover existing
+M1/M2 endpoints, PDF extraction and persistence, and LLM validation, responses, errors,
+client lifecycle, and unconfigured operation.
 
 ## Roadmap
 
 - **M1 Backend & Database — Complete**
 - **M2 Document Ingestion — In progress**
 - **M3 Docker**
-- **M4 LLM Integration**
+- **M4 LLM Integration — In progress**
 - **M5 RAG**
 - **M6 MITA AI Assistant**
 - **M7 Agentic AI**
