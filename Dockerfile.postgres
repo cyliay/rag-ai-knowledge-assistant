@@ -1,0 +1,19 @@
+ARG POSTGRES_IMAGE=postgres:18-alpine
+
+FROM ${POSTGRES_IMAGE} AS builder
+
+ARG PGVECTOR_VERSION=0.8.7
+
+RUN apk add --no-cache --virtual .build-deps \
+        build-base git clang21 llvm21 \
+    && git clone --depth 1 --branch "v${PGVECTOR_VERSION}" \
+        https://github.com/pgvector/pgvector.git /tmp/pgvector \
+    && make -C /tmp/pgvector \
+    && make -C /tmp/pgvector install DESTDIR=/install
+
+FROM ${POSTGRES_IMAGE}
+
+COPY --from=builder /install/usr/local/lib/postgresql/vector.so \
+    /usr/local/lib/postgresql/vector.so
+COPY --from=builder /install/usr/local/share/postgresql/extension/ \
+    /usr/local/share/postgresql/extension/

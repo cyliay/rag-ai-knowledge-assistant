@@ -9,6 +9,7 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-groq}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-openai/gpt-oss-120b}
+      EMBEDDING_SERVICE_URL: http://embeddings:8001
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
@@ -17,8 +18,36 @@ services:
       db:
         condition: service_healthy
 
+  embeddings:
+    build:
+      context: ./embedding_service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      HF_HOME: /home/appuser/.cache/huggingface
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      TOKENIZERS_PARALLELISM: "false"
+    volumes:
+      - embedding_model_cache:/home/appuser/.cache/huggingface
+    mem_limit: 1536m
+    cpus: 1.0
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 300s
+
   db:
-    image: postgres:18-alpine
+    image: mita-ai-postgres:18-alpine-pgvector-0.8.7
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
@@ -38,3 +67,4 @@ services:
 volumes:
   postgres_data:
   uploads_data:
+  embedding_model_cache:
