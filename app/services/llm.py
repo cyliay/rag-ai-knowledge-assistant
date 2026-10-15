@@ -33,6 +33,12 @@ class LLMAnswer:
 class LLMService(Protocol):
     def ask(self, question: str) -> LLMAnswer: ...
 
+    def ask_with_system_prompt(
+        self,
+        system_prompt: str,
+        question: str,
+    ) -> LLMAnswer: ...
+
     def close(self) -> None: ...
 
 

@@ -48,5 +48,35 @@ class GroqLLMService:
             model=self._model,
         )
 
+    def ask_with_system_prompt(
+        self,
+        system_prompt: str,
+        question: str,
+    ) -> LLMAnswer:
+        try:
+            response = self._client.chat.completions.create(
+                model=self._model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": question},
+                ],
+                max_completion_tokens=MAX_COMPLETION_TOKENS,
+            )
+        except RateLimitError as exc:
+            raise LLMRateLimitError from exc
+        except APITimeoutError as exc:
+            raise LLMTimeoutError from exc
+        except APIError as exc:
+            raise LLMProviderError from exc
+
+        if not response.choices or not response.choices[0].message.content:
+            raise LLMProviderError
+
+        return LLMAnswer(
+            answer=response.choices[0].message.content,
+            provider="groq",
+            model=self._model,
+        )
+
     def close(self) -> None:
         self._client.close()
