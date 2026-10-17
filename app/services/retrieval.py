@@ -1,4 +1,5 @@
 import math
+from collections.abc import Sequence
 from typing import Any
 
 from sqlalchemy import select
@@ -49,6 +50,7 @@ def search_chunks(
     *,
     document_id: int | None,
     top_k: int,
+    document_ids: Sequence[int] | None = None,
 ) -> list[dict[str, Any]]:
     query_embedding = _question_embedding(question, client)
     cosine_distance = DocumentChunk.embedding.cosine_distance(query_embedding)
@@ -68,6 +70,8 @@ def search_chunks(
     )
     if document_id is not None:
         statement = statement.where(DocumentChunk.document_id == document_id)
+    if document_ids is not None:
+        statement = statement.where(DocumentChunk.document_id.in_(document_ids))
 
     rows = db.execute(statement).all()
     return [

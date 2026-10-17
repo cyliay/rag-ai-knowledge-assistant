@@ -320,3 +320,35 @@ def test_retrieval_sql_filters_model_and_uses_cosine_distance() -> None:
     assert "document_chunks.document_id =" in sql
     assert "ORDER BY" in sql
     assert "LIMIT" in sql
+
+
+def test_retrieval_sql_filters_multiple_document_ids() -> None:
+    class FakeClient:
+        def embed(self, texts: list[str]) -> dict[str, Any]:
+            return {
+                "model": EMBEDDING_MODEL,
+                "dimensions": EMBEDDING_DIMENSIONS,
+                "embeddings": [[1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1)],
+            }
+
+    statement_state: dict[str, Any] = {}
+
+    class FakeDB:
+        def execute(self, statement: Any) -> FakeQueryResult:
+            compiled = statement.compile(dialect=postgresql.dialect())
+            statement_state["sql"] = str(compiled)
+            statement_state["params"] = compiled.params
+            return FakeQueryResult([])
+
+    result = search_chunks(
+        FakeDB(),  # type: ignore[arg-type]
+        "compare notes",
+        FakeClient(),  # type: ignore[arg-type]
+        document_id=None,
+        document_ids=[2, 7],
+        top_k=5,
+    )
+
+    assert result == []
+    assert "document_chunks.document_id IN" in statement_state["sql"]
+    assert [2, 7] in statement_state["params"].values()
