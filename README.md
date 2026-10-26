@@ -49,14 +49,19 @@ app/
     groq_provider.py      Groq SDK integration and upstream error handling
     indexing.py           Embedding client, response validation, and atomic indexing
     retrieval.py          Question embedding and pgvector cosine-similarity search
+    conversations.py      Persistent turns, selected document scope, and bounded history
+    conversational_rag.py Follow-up query resolution and citation-validated answers
   routes/
     ask.py                Validated LLM question endpoint
     documents.py          Document CRUD and PDF upload endpoints
     indexing.py           Explicit document chunking and embedding endpoint
     search.py             Semantic search endpoint
     rag.py                Grounded answer endpoint with source citations
+    conversations.py      Persistent conversation and document-scope endpoints
 migrations/
   0001_create_document_chunks.sql  Additive DocumentChunk/pgvector schema migration
+  0002_create_conversations.sql    Additive conversation and message tables
+  0003_add_conversation_document_scope.sql  Additive conversation/document links
 tests/
   test_ask.py             Mocked LLM endpoint, provider, and configuration tests
   test_main.py            Root and health endpoint tests
@@ -65,6 +70,10 @@ tests/
   test_indexing.py        Indexing endpoint tests with a mocked embedding service
   test_search.py          Semantic search tests with mocked embeddings and DB results
   test_rag.py             Grounded answer, citation, prompt safety, and error tests
+  test_conversations.py   Persistent messages, bounded history, and turn tests
+  test_conversation_scope.py  Document selection and conversational route integration
+  test_conversational_rag.py  Follow-up rewriting, retrieval, and citation validation
+  test_web_ui_api_client.py  Mocked Streamlit API-client integration tests
 embedding_service/
   chunking.py             Deterministic, MiniLM-tokenizer-aware page chunking
   main.py                 Independent CPU embedding API and model lifecycle
@@ -73,6 +82,15 @@ embedding_service/
   .dockerignore           Excludes test and local cache files from its build context
   tests/test_embedding_service.py  Embedding API tests using a fake model
   tests/test_chunking.py  Chunking algorithm and API tests with a fake tokenizer
+web_ui/
+  app.py                  Streamlit entry point (localhost port 8502)
+  api_client.py           HTTP-only client for existing FastAPI endpoints
+  pages/chat.py           Persistent conversations and source citations
+  pages/documents.py      PDF upload and explicit document indexing
+  requirements.txt        Separate presentation-layer dependencies
+evaluation/
+  dashboard.py            Separate, read-only retrieval evaluation dashboard
+  requirements.txt        Evaluation dashboard dependencies
 .env.example              Example database URL with credential placeholders
 requirements.txt           Python dependencies
 README.md                  Project setup, API, and roadmap
@@ -193,6 +211,27 @@ PostgreSQL installation, apply the same SQL file to the database from `DATABASE_
 using `psql $env:DATABASE_URL -v ON_ERROR_STOP=1 -f .\migrations\0001_create_document_chunks.sql`
 after setting `DATABASE_URL` in the PowerShell environment.
 
+### Conversation storage migrations (M6)
+
+Conversation storage and document scope use two additive migrations. Back up the
+database first, then apply them once in order after the M5.4 document-chunk migration.
+They create only `conversations`, `conversation_messages`, and
+`conversation_documents`; they preserve existing documents, pages, chunks, embeddings,
+and evaluation results. The API deliberately does not create these tables at startup.
+
+For Docker Compose, run from the project root in PowerShell:
+
+```powershell
+Get-Content -Raw .\migrations\0002_create_conversations.sql |
+  docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1'
+Get-Content -Raw .\migrations\0003_add_conversation_document_scope.sql |
+  docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1'
+```
+
+For local PostgreSQL, apply each file in the same order with
+`psql $env:DATABASE_URL -v ON_ERROR_STOP=1 -f .\migrations\0002_create_conversations.sql`
+and the corresponding `0003_add_conversation_document_scope.sql` path.
+
 ## Run with Docker Compose
 
 Docker and the Docker Compose plugin are required. From the project root, create your
@@ -305,6 +344,67 @@ rollback shortcut.
 | `POST` | `/search` | Embeds a question with MiniLM and returns the most similar stored document chunks. |
 | `POST` | `/ask/rag` | Answers using retrieved passages and returns structured source citations. |
 | `POST` | `/ask` | Sends a validated question to the configured LLM provider and returns the answer, provider, and model. |
+| `POST` | `/conversations` | Creates a persistent conversation, optionally scoped to indexed document IDs. |
+| `GET` | `/conversations/{id}` | Retrieves conversation metadata. |
+| `GET` | `/conversations/{id}/messages` | Retrieves ordered messages; `limit` is bounded to 1–200. |
+| `GET` | `/conversations/{id}/documents` | Retrieves the selected document IDs. |
+| `PUT` | `/conversations/{id}/documents` | Replaces the selected document scope after validation. |
+| `POST` | `/conversations/{id}/messages` | Adds a user turn and returns a grounded assistant response with citations. |
+
+### Persistent conversational RAG (M6)
+
+Create a conversation with one or more previously uploaded and indexed documents:
+
+```http
+POST /conversations
+Content-Type: application/json
+```
+
+```json
+{
+  "title": "Cloud architecture review",
+  "document_ids": [1, 2]
+}
+```
+
+The document IDs must exist and have chunks indexed with the configured MiniLM model.
+An omitted `document_ids` creates an unscoped conversation; an explicit empty list is
+rejected. An unscoped conversation abstains rather than searching all documents.
+Use `PUT /conversations/{id}/documents` to replace the scope; it does not re-upload
+documents or re-embed them. Missing IDs return 404, while existing but unindexed
+documents and invalid empty scopes return 422.
+
+Submit turns to the conversation-specific message endpoint:
+
+```http
+POST /conversations/1/messages
+Content-Type: application/json
+```
+
+```json
+{
+  "question": "Explain the second point.",
+  "top_k": 3
+}
+```
+
+The assistant uses recent stored messages to resolve references before semantic
+retrieval, and SQL filters retrieval to the conversation's selected document IDs.
+The current bounds are 10 history messages / 12,000 history characters and 16,000
+retrieved-context characters. Long documents are searched through indexed chunks,
+not sent whole to the LLM. If there is no retrieval evidence, the service abstains.
+Generated citation markers must match retrieved source chunks; the response includes
+the assistant message, structured citations, conversation ID, and retrieval/provider
+metadata. The existing `/ask`, `/search`, and `/ask/rag` contracts are unchanged.
+
+Conversation IDs are identifiers, not authentication. There is currently no user-level
+authorization or ownership model: anyone who can reach the API and knows an ID can
+read or continue that conversation. Do not expose this API publicly until authentication
+and authorization are implemented.
+M6 conversation tests use SQLite and mocked retrieval/LLM services to cover persistence,
+bounded history, reference rewriting, multi-document scope, citation validation,
+abstention, and provider errors. PostgreSQL migration application remains a separate
+manual integration step.
 
 ### CPU embedding service (internal Compose network)
 
@@ -547,6 +647,48 @@ python -m streamlit run evaluation/dashboard.py
 ```
 
 Streamlit serves the dashboard locally at `http://localhost:8501` by default.
+
+## Run the M6.5 Streamlit web UI
+
+The web UI is a presentation layer: it calls the existing FastAPI endpoints over
+HTTP and does not implement retrieval, embeddings, conversation storage, or LLM
+generation. It runs separately from the API and evaluation dashboard. The current
+API does not provide a conversation-list or persistent indexing-status endpoint;
+resume a conversation with its ID, and use the explicit Index action to index a
+document. Indexing results are shown only for actions performed in the current UI
+session.
+
+Start the existing PostgreSQL, embedding, and API Compose services from the project
+root (the UI does not start or rebuild them):
+
+```powershell
+docker compose up -d db embeddings api
+```
+
+Confirm the API is available at `http://127.0.0.1:8000/health`. The API must have
+the M6 conversation routes enabled and the conversation migrations already applied
+to the configured database. This UI does not apply database migrations.
+
+In a PowerShell terminal from the project root, install the separate UI dependencies
+and launch the UI on localhost port 8502:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r .\web_ui\requirements.txt
+$env:MITA_API_BASE_URL = "http://127.0.0.1:8000"
+.\.venv\Scripts\python.exe -m streamlit run .\web_ui\app.py --server.address 127.0.0.1 --server.port 8502
+```
+
+Open `http://127.0.0.1:8502`. The UI stores the active `conversation_id` in the
+browser URL, so refresh restores that conversation from backend history; it also
+offers manual ID-based resume because no conversation-list endpoint exists. Select
+one or more indexed documents when creating a conversation. The backend validates
+the selection and scope updates. Uploads do not trigger indexing automatically.
+Assistant citations display document title/ID, page, chunk, and similarity when
+provided by the API. Backend errors are shown without raw stack traces.
+
+The RAG evaluation dashboard remains an independent, read-only application. To open
+the link from the web UI, run it in another terminal using the existing instructions
+above; it serves on port 8501 by default. The new assistant UI stays on port 8502.
 
 ## Roadmap
 

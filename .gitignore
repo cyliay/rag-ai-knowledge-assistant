@@ -5,3 +5,4 @@ __pycache__/
 venv/
 .env
 uploads/
+web_ui/.streamlit/secrets.toml

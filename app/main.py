@@ -4,7 +4,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import Base, get_engine
-from app.models import Document, DocumentPage
+from app.models import Conversation, ConversationMessage, Document, DocumentPage
+from app.routes.conversations import router as conversations_router
 from app.routes.ask import router as ask_router
 from app.routes.documents import router as documents_router
 from app.routes.indexing import router as indexing_router
@@ -50,6 +51,7 @@ app.include_router(documents_router)
 app.include_router(indexing_router)
 app.include_router(search_router)
 app.include_router(rag_router)
+app.include_router(conversations_router)
 app.include_router(ask_router)
 
 
