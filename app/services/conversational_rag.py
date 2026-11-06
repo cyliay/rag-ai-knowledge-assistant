@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -20,6 +21,8 @@ from app.services.llm import (
 )
 from app.services.rag import NO_EVIDENCE_ANSWER
 from app.services.retrieval import search_chunks
+
+logger = logging.getLogger(__name__)
 
 MAX_CONTEXT_CHARACTERS = 16_000
 MAX_REWRITTEN_QUERY_CHARACTERS = 4_000
@@ -77,10 +80,15 @@ def resolve_follow_up_query(
         "Current question:\n"
         f"{question}"
     )
-    resolved = _validate_llm_answer(
-        llm_service.ask_with_system_prompt(QUERY_REWRITE_SYSTEM_PROMPT, prompt)
-    ).answer.strip()
+    try:
+        resolved = _validate_llm_answer(
+            llm_service.ask_with_system_prompt(QUERY_REWRITE_SYSTEM_PROMPT, prompt)
+        ).answer.strip()
+    except LLMInvalidOutputError:
+        logger.error("RAG validation failed: reason=invalid_follow_up_query_output")
+        raise
     if len(resolved) > MAX_REWRITTEN_QUERY_CHARACTERS:
+        logger.error("RAG validation failed: reason=invalid_follow_up_query_output")
         raise LLMInvalidOutputError
     return resolved
 
@@ -135,7 +143,11 @@ def _citations_for_answer(
 ) -> list[RagCitation]:
     marker_pattern = re.compile(r"\[S([^\]]*)\]")
     markers = marker_pattern.findall(answer)
-    if not markers or any(not marker.isdigit() for marker in markers):
+    if not markers:
+        logger.error("RAG validation failed: reason=missing_citation_marker")
+        raise LLMInvalidOutputError
+    if any(not marker.isdigit() for marker in markers):
+        logger.error("RAG validation failed: reason=missing_citation_marker")
         raise LLMInvalidOutputError
     source_by_id = {source["source_id"]: source for source in sources}
     citations: list[RagCitation] = []
@@ -144,6 +156,10 @@ def _citations_for_answer(
         source_id = f"S{marker}"
         source = source_by_id.get(source_id)
         if source is None:
+            logger.error(
+                "RAG validation failed: reason=unknown_citation_source source_id=%s",
+                source_id,
+            )
             raise LLMInvalidOutputError
         if source_id in seen:
             continue
@@ -218,6 +234,9 @@ def generate_conversational_answer(
     if answer_text.startswith(INSUFFICIENT_EVIDENCE_PREFIX):
         answer_text = answer_text[len(INSUFFICIENT_EVIDENCE_PREFIX) :].strip()
         if not answer_text or "[S" in answer_text:
+            logger.error(
+                "RAG validation failed: reason=invalid_insufficient_evidence_output"
+            )
             raise LLMInvalidOutputError
         citations = []
     else:

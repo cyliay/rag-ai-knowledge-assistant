@@ -101,13 +101,45 @@ def _render_messages(messages: list[dict[str, Any]]) -> None:
                 _show_citations(citations)
 
 
+def _render_sidebar_history(
+    client: MITAAPIClient,
+    conversation_id: int | None,
+    messages: list[dict[str, Any]] | None = None,
+) -> None:
+    with st.sidebar:
+        st.subheader("Conversation")
+        if conversation_id is None:
+            with st.expander("Resume conversation"):
+                _show_resume_form(client)
+            return
+
+        if st.button("New chat", use_container_width=True):
+            if QUERY_PARAMETER in st.query_params:
+                del st.query_params[QUERY_PARAMETER]
+            st.rerun()
+
+        st.caption(f"Conversation {conversation_id}")
+        st.markdown("**History**")
+        if not messages:
+            st.caption("No messages yet.")
+            return
+        for message in messages:
+            role = message.get("role")
+            if role not in {"user", "assistant"}:
+                continue
+            content = " ".join(str(message.get("content", "")).split())
+            if len(content) > 160:
+                content = f"{content[:157]}..."
+            label = "You" if role == "user" else "MITA"
+            st.caption(f"**{label}:** {content}")
+
+
 def _update_scope(
     client: MITAAPIClient,
     conversation_id: int,
     documents: list[dict[str, Any]],
     current_document_ids: list[int],
 ) -> None:
-    st.subheader("Conversation documents")
     ids_by_label = {_document_label(item): item["id"] for item in documents}
     label_by_id = {document_id: label for label, document_id in ids_by_label.items()}
     default_labels = [
@@ -115,13 +147,15 @@ def _update_scope(
         for document_id in current_document_ids
         if document_id in label_by_id
     ]
-    with st.form("update-conversation-scope"):
-        selected_labels = st.multiselect(
-            "Selected document scope",
-            options=list(ids_by_label),
-            default=default_labels,
-        )
-        submitted = st.form_submit_button("Update document scope")
+    with st.expander("Document filters", expanded=False):
+        st.caption("By default, this conversation searches all indexed documents.")
+        with st.form("update-conversation-scope"):
+            selected_labels = st.multiselect(
+                "Search only these documents",
+                options=list(ids_by_label),
+                default=default_labels,
+            )
+            submitted = st.form_submit_button("Apply document filter")
     if submitted:
         selected_ids = [ids_by_label[label] for label in selected_labels]
         if not selected_ids:
@@ -138,11 +172,8 @@ def _update_scope(
 
 def render() -> None:
     client = get_streamlit_api_client()
-    st.title("MITA Course Assistant")
-    st.caption(
-        "Ask questions across all indexed documents, or use the conversation "
-        "document filter to narrow the search."
-    )
+    st.title("MITA AI Assistant")
+    st.caption("Ask questions about your indexed course documents.")
 
     try:
         documents = client.list_documents()
@@ -161,8 +192,7 @@ def render() -> None:
             st.warning("The conversation_id URL parameter must be a positive integer.")
 
     if conversation_id is None:
-        with st.expander("Resume an existing conversation"):
-            _show_resume_form(client)
+        _render_sidebar_history(client, None)
         if documents:
             _create_default_conversation(client, documents)
         return
@@ -178,15 +208,12 @@ def render() -> None:
             "You can correct the conversation ID in the URL or resume another "
             "conversation below."
         )
-        _show_resume_form(client)
+        _render_sidebar_history(client, conversation_id)
         return
 
     title = conversation.get("title") or f"Conversation {conversation_id}"
+    _render_sidebar_history(client, conversation_id, messages)
     st.subheader(title)
-    if st.button("Start a different conversation"):
-        if QUERY_PARAMETER in st.query_params:
-            del st.query_params[QUERY_PARAMETER]
-        st.rerun()
 
     document_ids = scope.get("document_ids")
     if not isinstance(document_ids, list):

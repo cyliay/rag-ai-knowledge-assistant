@@ -215,6 +215,94 @@ def test_invalid_or_missing_citations_are_rejected(
         )
 
 
+def test_rag_logs_missing_citation_marker(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    llm = FakeLLM("Answer without a citation.")
+    monkeypatch.setattr(conversational_rag, "search_chunks", lambda *args, **kwargs: [_chunks()[0]])
+
+    with caplog.at_level("ERROR", logger=conversational_rag.logger.name):
+        with pytest.raises(LLMProviderError):
+            generate_conversational_answer(
+                None,  # type: ignore[arg-type]
+                "Question",
+                [],
+                object(),  # type: ignore[arg-type]
+                llm,  # type: ignore[arg-type]
+                document_ids=[4],
+                top_k=1,
+            )
+
+    assert "reason=missing_citation_marker" in caplog.text
+
+
+def test_rag_logs_unknown_citation_source(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    llm = FakeLLM("Answer with [S9].")
+    monkeypatch.setattr(conversational_rag, "search_chunks", lambda *args, **kwargs: [_chunks()[0]])
+
+    with caplog.at_level("ERROR", logger=conversational_rag.logger.name):
+        with pytest.raises(LLMProviderError):
+            generate_conversational_answer(
+                None,  # type: ignore[arg-type]
+                "Question",
+                [],
+                object(),  # type: ignore[arg-type]
+                llm,  # type: ignore[arg-type]
+                document_ids=[4],
+                top_k=1,
+            )
+
+    assert "reason=unknown_citation_source source_id=S9" in caplog.text
+
+
+def test_rag_logs_invalid_insufficient_evidence_output(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    llm = FakeLLM(f"{INSUFFICIENT_EVIDENCE_PREFIX}[S1]")
+    monkeypatch.setattr(conversational_rag, "search_chunks", lambda *args, **kwargs: [_chunks()[0]])
+
+    with caplog.at_level("ERROR", logger=conversational_rag.logger.name):
+        with pytest.raises(LLMProviderError):
+            generate_conversational_answer(
+                None,  # type: ignore[arg-type]
+                "Question",
+                [],
+                object(),  # type: ignore[arg-type]
+                llm,  # type: ignore[arg-type]
+                document_ids=[4],
+                top_k=1,
+            )
+
+    assert "reason=invalid_insufficient_evidence_output" in caplog.text
+
+
+def test_rag_logs_invalid_follow_up_query_output(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    llm = FakeLLM("Grounded response [S1].")
+    llm.rewritten_query = None
+
+    with caplog.at_level("ERROR", logger=conversational_rag.logger.name):
+        with pytest.raises(LLMProviderError):
+            generate_conversational_answer(
+                None,  # type: ignore[arg-type]
+                "Follow up",
+                [{"role": "user", "content": "Earlier question"}],
+                object(),  # type: ignore[arg-type]
+                llm,  # type: ignore[arg-type]
+                document_ids=[4],
+                top_k=1,
+            )
+
+    assert "reason=invalid_follow_up_query_output" in caplog.text
+
+
 def test_provider_failure_propagates_and_long_source_context_is_bounded(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
