@@ -30,6 +30,7 @@ from app.services.indexing import (
 )
 from app.services.llm import (
     LLMConfigurationError,
+    LLMInvalidOutputError,
     LLMProviderError,
     LLMRateLimitError,
     LLMService,
@@ -144,6 +145,8 @@ def create_conversation_message_endpoint(
         raise HTTPException(status_code=504, detail="LLM provider request timed out.") from exc
     except LLMConfigurationError as exc:
         raise HTTPException(status_code=503, detail="LLM service is not configured.") from exc
+    except LLMInvalidOutputError as exc:
+        raise HTTPException(status_code=502, detail="LLM provider returned invalid output.") from exc
     except LLMProviderError as exc:
         raise HTTPException(status_code=502, detail="LLM provider request failed.") from exc
     except EmbeddingServiceTimeout as exc:

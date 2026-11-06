@@ -23,6 +23,10 @@ class LLMProviderError(LLMServiceError):
     pass
 
 
+class LLMInvalidOutputError(LLMProviderError):
+    pass
+
+
 @dataclass(frozen=True)
 class LLMAnswer:
     answer: str

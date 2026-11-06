@@ -203,6 +203,57 @@ def test_groq_service_translates_rate_limit_without_exposing_details(
     service.close()
 
 
+def test_groq_service_logs_sanitized_provider_failure(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    class FakeAPIError(Exception):
+        status_code = 429
+        code = "rate_limit_exceeded"
+
+    completions = SimpleNamespace(
+        create=Mock(side_effect=FakeAPIError("secret response body"))
+    )
+    fake_client = SimpleNamespace(
+        chat=SimpleNamespace(completions=completions),
+        close=Mock(),
+    )
+    monkeypatch.setattr(groq_provider, "APIError", FakeAPIError)
+    monkeypatch.setattr(groq_provider, "Groq", Mock(return_value=fake_client))
+    service = groq_provider.GroqLLMService("test-key", "test-model")
+
+    with caplog.at_level("ERROR", logger=groq_provider.logger.name):
+        with pytest.raises(LLMProviderError):
+            service.ask("Question")
+
+    assert "exception_type=FakeAPIError" in caplog.text
+    assert "status_code=429" in caplog.text
+    assert "provider_error_code=rate_limit_exceeded" in caplog.text
+    assert "secret response body" not in caplog.text
+    service.close()
+
+
+def test_groq_service_distinguishes_empty_model_output(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.services.llm import LLMInvalidOutputError
+
+    completion_response = SimpleNamespace(choices=[])
+    fake_client = SimpleNamespace(
+        chat=SimpleNamespace(
+            completions=SimpleNamespace(create=Mock(return_value=completion_response))
+        ),
+        close=Mock(),
+    )
+    monkeypatch.setattr(groq_provider, "Groq", Mock(return_value=fake_client))
+    service = groq_provider.GroqLLMService("test-key", "test-model")
+
+    with pytest.raises(LLMInvalidOutputError):
+        service.ask("Question")
+
+    service.close()
+
+
 def test_missing_groq_configuration_does_not_disable_existing_endpoints(
     engine: Engine,
     monkeypatch: pytest.MonkeyPatch,

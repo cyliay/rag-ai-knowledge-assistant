@@ -1,4 +1,4 @@
-"""Persistent, document-scoped conversation page."""
+"""Chat-first persistent conversation page."""
 
 from __future__ import annotations
 
@@ -61,37 +61,31 @@ def _show_resume_form(client: MITAAPIClient) -> None:
             st.error(str(exc))
 
 
-def _create_conversation(
+def _create_default_conversation(
     client: MITAAPIClient,
     documents: list[dict[str, Any]],
 ) -> None:
-    st.subheader("Start a conversation")
-    ids_by_label = {_document_label(item): item["id"] for item in documents}
-    with st.form("create-conversation"):
-        title = st.text_input("Conversation title (optional)")
-        selected_labels = st.multiselect(
-            "Choose one or more indexed documents",
-            options=list(ids_by_label),
-            help=(
-                "The backend validates that selected documents are indexed. "
-                "If one is not indexed, use the Documents page to index it first."
-            ),
+    document_ids = [
+        document["id"]
+        for document in documents
+        if isinstance(document.get("id"), int) and document["id"] > 0
+    ]
+    if not document_ids:
+        st.info("Upload and index a document before starting a grounded chat.")
+        return
+    try:
+        with st.spinner("Starting a conversation across your indexed documents…"):
+            conversation = client.create_conversation(
+                title="MITA AI Assistant",
+                document_ids=document_ids,
+            )
+        _set_conversation_id(int(conversation["id"]))
+    except (APIError, KeyError, TypeError, ValueError) as exc:
+        st.error(
+            str(exc)
+            if isinstance(exc, APIError)
+            else "The API returned an invalid conversation."
         )
-        submitted = st.form_submit_button("Create conversation", type="primary")
-    if submitted:
-        selected_ids = [ids_by_label[label] for label in selected_labels]
-        if not selected_ids:
-            st.error("Select at least one document for a grounded conversation.")
-            return
-        try:
-            with st.spinner("Creating conversation…"):
-                conversation = client.create_conversation(
-                    title=title.strip() or None,
-                    document_ids=selected_ids,
-                )
-            _set_conversation_id(int(conversation["id"]))
-        except (APIError, KeyError, TypeError, ValueError) as exc:
-            st.error(str(exc) if isinstance(exc, APIError) else "The API returned an invalid conversation.")
 
 
 def _render_messages(messages: list[dict[str, Any]]) -> None:
@@ -145,7 +139,10 @@ def _update_scope(
 def render() -> None:
     client = get_streamlit_api_client()
     st.title("MITA Course Assistant")
-    st.caption("Ask questions grounded in the documents selected for your conversation.")
+    st.caption(
+        "Ask questions across all indexed documents, or use the conversation "
+        "document filter to narrow the search."
+    )
 
     try:
         documents = client.list_documents()
@@ -164,9 +161,10 @@ def render() -> None:
             st.warning("The conversation_id URL parameter must be a positive integer.")
 
     if conversation_id is None:
-        _show_resume_form(client)
+        with st.expander("Resume an existing conversation"):
+            _show_resume_form(client)
         if documents:
-            _create_conversation(client, documents)
+            _create_default_conversation(client, documents)
         return
 
     try:

@@ -11,7 +11,13 @@ from sqlalchemy.orm import Session
 
 from app.schemas import RagCitation
 from app.services.indexing import EmbeddingServiceClient, EmbeddingServiceUnavailable
-from app.services.llm import LLMAnswer, LLMConfigurationError, LLMProviderError, LLMService
+from app.services.llm import (
+    LLMAnswer,
+    LLMConfigurationError,
+    LLMInvalidOutputError,
+    LLMProviderError,
+    LLMService,
+)
 from app.services.rag import NO_EVIDENCE_ANSWER
 from app.services.retrieval import search_chunks
 
@@ -56,7 +62,7 @@ def _validate_llm_answer(answer: Any) -> LLMAnswer:
         or not isinstance(answer.model, str)
         or not answer.model.strip()
     ):
-        raise LLMProviderError
+        raise LLMInvalidOutputError
     return answer
 
 
@@ -75,7 +81,7 @@ def resolve_follow_up_query(
         llm_service.ask_with_system_prompt(QUERY_REWRITE_SYSTEM_PROMPT, prompt)
     ).answer.strip()
     if len(resolved) > MAX_REWRITTEN_QUERY_CHARACTERS:
-        raise LLMProviderError
+        raise LLMInvalidOutputError
     return resolved
 
 
@@ -130,7 +136,7 @@ def _citations_for_answer(
     marker_pattern = re.compile(r"\[S([^\]]*)\]")
     markers = marker_pattern.findall(answer)
     if not markers or any(not marker.isdigit() for marker in markers):
-        raise LLMProviderError
+        raise LLMInvalidOutputError
     source_by_id = {source["source_id"]: source for source in sources}
     citations: list[RagCitation] = []
     seen: set[str] = set()
@@ -138,7 +144,7 @@ def _citations_for_answer(
         source_id = f"S{marker}"
         source = source_by_id.get(source_id)
         if source is None:
-            raise LLMProviderError
+            raise LLMInvalidOutputError
         if source_id in seen:
             continue
         seen.add(source_id)
@@ -212,7 +218,7 @@ def generate_conversational_answer(
     if answer_text.startswith(INSUFFICIENT_EVIDENCE_PREFIX):
         answer_text = answer_text[len(INSUFFICIENT_EVIDENCE_PREFIX) :].strip()
         if not answer_text or "[S" in answer_text:
-            raise LLMProviderError
+            raise LLMInvalidOutputError
         citations = []
     else:
         citations = _citations_for_answer(answer_text, sources)
