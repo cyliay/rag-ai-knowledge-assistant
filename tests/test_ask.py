@@ -84,7 +84,7 @@ def test_ask_returns_structured_answer(
 ) -> None:
     client, service = ask_client
 
-    response = client.post("/ask", json={"question": "  What is MITA?  "})
+    response = client.post("/ask", json={"question": "  What is the assistant?  "})
 
     assert response.status_code == 200
     assert response.json() == {
@@ -92,7 +92,7 @@ def test_ask_returns_structured_answer(
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
     }
-    assert service.calls == ["What is MITA?"]
+    assert service.calls == ["What is the assistant?"]
 
 
 @pytest.mark.parametrize(

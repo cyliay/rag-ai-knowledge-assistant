@@ -66,8 +66,8 @@ def search_setup(
     with Session(engine) as session:
         session.add(
             Document(
-                title="MITA Cloud Fundamentals",
-                course="MITA 101",
+                title="AI Cloud Fundamentals",
+                course="AI 101",
                 semester="Fall 2026",
                 document_type="notes",
                 filename="cloud-notes.pdf",
@@ -86,7 +86,7 @@ def search_setup(
             (
                 "Managed runtime environment passage.",
                 1,
-                "MITA Cloud Fundamentals",
+                "AI Cloud Fundamentals",
                 2,
                 0,
                 0.91,
@@ -94,7 +94,7 @@ def search_setup(
             (
                 "Another relevant passage.",
                 1,
-                "MITA Cloud Fundamentals",
+                "AI Cloud Fundamentals",
                 3,
                 1,
                 0.78,
@@ -167,7 +167,7 @@ def test_search_returns_ranked_chunk_metadata_and_default_top_k(
             {
                 "text": "Managed runtime environment passage.",
                 "document_id": 1,
-                "document_title": "MITA Cloud Fundamentals",
+                "document_title": "AI Cloud Fundamentals",
                 "page_number": 2,
                 "chunk_index": 0,
                 "cosine_similarity": 0.91,
@@ -175,7 +175,7 @@ def test_search_returns_ranked_chunk_metadata_and_default_top_k(
             {
                 "text": "Another relevant passage.",
                 "document_id": 1,
-                "document_title": "MITA Cloud Fundamentals",
+                "document_title": "AI Cloud Fundamentals",
                 "page_number": 3,
                 "chunk_index": 1,
                 "cosine_similarity": 0.78,

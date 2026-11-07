@@ -6,7 +6,11 @@ from typing import Any
 
 import streamlit as st
 
-from web_ui.api_client import APIError, MITAAPIClient, get_streamlit_api_client
+from web_ui.api_client import (
+    AIKnowledgeAssistantClient,
+    APIError,
+    get_streamlit_api_client,
+)
 
 
 QUERY_PARAMETER = "conversation_id"
@@ -43,7 +47,7 @@ def _show_citations(citations: Any) -> None:
         )
 
 
-def _show_resume_form(client: MITAAPIClient) -> None:
+def _show_resume_form(client: AIKnowledgeAssistantClient) -> None:
     with st.form("resume-conversation"):
         conversation_id = st.number_input(
             "Conversation ID",
@@ -62,7 +66,7 @@ def _show_resume_form(client: MITAAPIClient) -> None:
 
 
 def _create_default_conversation(
-    client: MITAAPIClient,
+    client: AIKnowledgeAssistantClient,
     documents: list[dict[str, Any]],
 ) -> None:
     document_ids = [
@@ -76,7 +80,7 @@ def _create_default_conversation(
     try:
         with st.spinner("Starting a conversation across your indexed documents…"):
             conversation = client.create_conversation(
-                title="MITA AI Assistant",
+                title="AI Knowledge Assistant",
                 document_ids=document_ids,
             )
         _set_conversation_id(int(conversation["id"]))
@@ -102,7 +106,7 @@ def _render_messages(messages: list[dict[str, Any]]) -> None:
 
 
 def _render_sidebar_history(
-    client: MITAAPIClient,
+    client: AIKnowledgeAssistantClient,
     conversation_id: int | None,
     messages: list[dict[str, Any]] | None = None,
 ) -> None:
@@ -130,12 +134,12 @@ def _render_sidebar_history(
             content = " ".join(str(message.get("content", "")).split())
             if len(content) > 160:
                 content = f"{content[:157]}..."
-            label = "You" if role == "user" else "MITA"
+            label = "You" if role == "user" else "Assistant"
             st.caption(f"**{label}:** {content}")
 
 
 def _update_scope(
-    client: MITAAPIClient,
+    client: AIKnowledgeAssistantClient,
     conversation_id: int,
     documents: list[dict[str, Any]],
     current_document_ids: list[int],
@@ -172,7 +176,7 @@ def _update_scope(
 
 def render() -> None:
     client = get_streamlit_api_client()
-    st.title("MITA AI Assistant")
+    st.title("AI Knowledge Assistant")
     st.caption("Ask questions about your indexed course documents.")
 
     try:

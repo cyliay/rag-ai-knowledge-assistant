@@ -84,7 +84,7 @@ def rag_setup(
             {
                 "text": "Automated tests pass before deployment.",
                 "document_id": 1,
-                "document_title": "MITA Delivery Notes",
+                "document_title": "AI Delivery Notes",
                 "page_number": 4,
                 "chunk_index": 2,
                 "cosine_similarity": 0.82,
@@ -92,7 +92,7 @@ def rag_setup(
             {
                 "text": "A second supporting passage.",
                 "document_id": 1,
-                "document_title": "MITA Delivery Notes",
+                "document_title": "AI Delivery Notes",
                 "page_number": 5,
                 "chunk_index": 0,
                 "cosine_similarity": 0.71,
@@ -159,7 +159,7 @@ def test_rag_returns_answer_with_structured_citations(
             {
                 "source_id": "S1",
                 "document_id": 1,
-                "document_title": "MITA Delivery Notes",
+                "document_title": "AI Delivery Notes",
                 "page_number": 4,
                 "chunk_index": 2,
                 "similarity": 0.82,
@@ -167,7 +167,7 @@ def test_rag_returns_answer_with_structured_citations(
             {
                 "source_id": "S2",
                 "document_id": 1,
-                "document_title": "MITA Delivery Notes",
+                "document_title": "AI Delivery Notes",
                 "page_number": 5,
                 "chunk_index": 0,
                 "similarity": 0.71,

@@ -6,7 +6,7 @@ from typing import Any
 
 import streamlit as st
 
-from web_ui.api_client import APIError, MITAAPIClient, get_streamlit_api_client
+from web_ui.api_client import APIError, AIKnowledgeAssistantClient, get_streamlit_api_client
 
 
 def _document_label(document: dict[str, Any]) -> str:

@@ -1,4 +1,4 @@
-"""HTTP-only client for the MITA FastAPI backend."""
+"""HTTP-only client for the AI Knowledge Assistant FastAPI backend."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ class APIError(Exception):
         self.status_code = status_code
 
 
-class MITAAPIClient:
+class AIKnowledgeAssistantClient:
     def __init__(
         self,
         base_url: str,
@@ -37,7 +37,7 @@ class MITAAPIClient:
     def close(self) -> None:
         self._client.close()
 
-    def __enter__(self) -> MITAAPIClient:
+    def __enter__(self) -> AIKnowledgeAssistantClient:
         return self
 
     def __exit__(self, *args: Any) -> None:
@@ -52,7 +52,7 @@ class MITAAPIClient:
             ) from exc
         except httpx.RequestError as exc:
             raise APIError(
-                "The MITA API is unavailable. Check that the backend is running."
+                "The AI Knowledge Assistant API is unavailable. Check that the backend is running."
             ) from exc
 
         if not response.is_success:
@@ -207,17 +207,23 @@ class MITAAPIClient:
         return self._expect_object(payload, "conversation turn")
 
 
-def get_streamlit_api_client() -> MITAAPIClient:
+MITAAPIClient = AIKnowledgeAssistantClient
+
+
+def get_streamlit_api_client() -> AIKnowledgeAssistantClient:
     """Get the per-browser-session client shared by Streamlit pages."""
     import streamlit as st
 
-    base_url = os.getenv("MITA_API_BASE_URL", "http://127.0.0.1:8000").strip()
-    current = st.session_state.get("_mita_api_client")
+    base_url = os.getenv(
+        "AI_KNOWLEDGE_ASSISTANT_API_BASE_URL",
+        os.getenv("MITA_API_BASE_URL", "http://127.0.0.1:8000"),
+    ).strip()
+    current = st.session_state.get("_ai_knowledge_assistant_api_client")
     normalized_url = base_url.rstrip("/")
-    if isinstance(current, MITAAPIClient) and current.base_url == normalized_url:
+    if isinstance(current, AIKnowledgeAssistantClient) and current.base_url == normalized_url:
         return current
-    if isinstance(current, MITAAPIClient):
+    if isinstance(current, AIKnowledgeAssistantClient):
         current.close()
-    client = MITAAPIClient(base_url)
-    st.session_state["_mita_api_client"] = client
+    client = AIKnowledgeAssistantClient(base_url)
+    st.session_state["_ai_knowledge_assistant_api_client"] = client
     return client

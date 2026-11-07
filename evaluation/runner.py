@@ -510,7 +510,7 @@ def save_results(results: dict[str, Any], output_dir: Path) -> Path:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Evaluate retrieval using the existing MITA /search API. "
+        description="Evaluate retrieval using the existing AI Knowledge Assistant /search API. "
         "This does not call the LLM or assess answer correctness."
     )
     parser.add_argument(

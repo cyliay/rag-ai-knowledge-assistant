@@ -66,7 +66,7 @@ def make_pdf() -> bytes:
 def upload_form() -> dict[str, str]:
     return {
         "title": "Course syllabus",
-        "course": "MITA 101",
+        "course": "AI 101",
         "semester": "Fall 2026",
         "document_type": "syllabus",
     }
@@ -87,7 +87,7 @@ def test_upload_pdf_persists_document_and_each_page(
     assert response.status_code == 201
     result = response.json()
     assert result["title"] == "Course syllabus"
-    assert result["course"] == "MITA 101"
+    assert result["course"] == "AI 101"
     assert result["semester"] == "Fall 2026"
     assert result["document_type"] == "syllabus"
     assert result["filename"] == "syllabus.pdf"
@@ -155,7 +155,7 @@ def test_m1_endpoints_still_work(client: TestClient) -> None:
         "/documents",
         json={
             "title": "Existing CRUD document",
-            "course": "MITA 101",
+            "course": "AI 101",
             "semester": "Fall 2026",
             "document_type": "notes",
             "filename": "notes.pdf",

@@ -125,7 +125,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.inference_executor.shutdown(wait=True)
 
 
-app = FastAPI(title="MITA Embedding Service", lifespan=lifespan)
+app = FastAPI(title="AI Knowledge Assistant Embedding Service", lifespan=lifespan)
 
 
 @app.get("/health")

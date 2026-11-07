@@ -104,7 +104,7 @@ def create_indexable_document(engine: Engine) -> int:
     with Session(engine) as session:
         document = Document(
             title="Historical lecture notes",
-            course="MITA 101",
+            course="AI 101",
             semester="Fall 2026",
             document_type="notes",
             filename="lecture-notes.pdf",

@@ -1,1 +1,1 @@
-"""Streamlit presentation layer for the MITA Knowledge Assistant."""
+"""Streamlit presentation layer for the AI Knowledge Assistant."""

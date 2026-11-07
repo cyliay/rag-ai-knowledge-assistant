@@ -6,7 +6,7 @@ from typing import Any
 import httpx
 import pytest
 
-from web_ui.api_client import APIError, MITAAPIClient
+from web_ui.api_client import AIKnowledgeAssistantClient, APIError
 
 
 def _response(
@@ -31,7 +31,7 @@ def test_document_upload_uses_existing_multipart_contract() -> None:
         observed["body"] = request.read().decode("latin-1")
         return _response(request, {"id": 9, "title": "Cloud notes"})
 
-    with MITAAPIClient(
+    with AIKnowledgeAssistantClient(
         "http://api.test",
         transport=httpx.MockTransport(handler),
     ) as client:
@@ -39,7 +39,7 @@ def test_document_upload_uses_existing_multipart_contract() -> None:
             filename="cloud.pdf",
             content=b"%PDF-1.4",
             title="Cloud notes",
-            course="MITA 501",
+            course="AI 501",
             semester="Fall 2026",
             document_type="lecture notes",
         )
@@ -49,7 +49,7 @@ def test_document_upload_uses_existing_multipart_contract() -> None:
     assert observed["path"] == "/documents/upload"
     assert "name=\"file\"; filename=\"cloud.pdf\"" in observed["body"]
     assert 'name="title"\r\n\r\nCloud notes' in observed["body"]
-    assert 'name="course"\r\n\r\nMITA 501' in observed["body"]
+    assert 'name="course"\r\n\r\nAI 501' in observed["body"]
     assert 'name="semester"\r\n\r\nFall 2026' in observed["body"]
     assert 'name="document_type"\r\n\r\nlecture notes' in observed["body"]
 
@@ -70,7 +70,7 @@ def test_conversation_methods_match_m6_routes_and_payloads() -> None:
             return _response(request, [])
         return _response(request, {"id": 42, "title": "Class notes"})
 
-    with MITAAPIClient(
+    with AIKnowledgeAssistantClient(
         "http://api.test",
         transport=httpx.MockTransport(handler),
     ) as client:
@@ -111,7 +111,7 @@ def test_indexing_is_explicit_and_uses_existing_endpoint() -> None:
             },
         )
 
-    with MITAAPIClient(
+    with AIKnowledgeAssistantClient(
         "http://api.test",
         transport=httpx.MockTransport(handler),
     ) as client:
@@ -134,7 +134,7 @@ def test_api_422_reports_unindexed_ids_without_raw_validation_payload() -> None:
             422,
         )
 
-    with MITAAPIClient(
+    with AIKnowledgeAssistantClient(
         "http://api.test",
         transport=httpx.MockTransport(handler),
     ) as client:
@@ -152,7 +152,7 @@ def test_api_server_errors_do_not_expose_response_details_or_stack_traces() -> N
             500,
         )
 
-    with MITAAPIClient(
+    with AIKnowledgeAssistantClient(
         "http://api.test",
         transport=httpx.MockTransport(handler),
     ) as client:
@@ -168,11 +168,11 @@ def test_backend_connection_failure_has_safe_message() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("sensitive low-level details", request=request)
 
-    with MITAAPIClient(
+    with AIKnowledgeAssistantClient(
         "http://api.test",
         transport=httpx.MockTransport(handler),
     ) as client:
-        with pytest.raises(APIError, match="MITA API is unavailable") as error:
+        with pytest.raises(APIError, match="AI Knowledge Assistant API is unavailable") as error:
             client.list_documents()
 
     assert "sensitive low-level details" not in str(error.value)
@@ -180,5 +180,4 @@ def test_backend_connection_failure_has_safe_message() -> None:
 
 def test_invalid_base_url_is_rejected() -> None:
     with pytest.raises(ValueError, match="http:// or https://"):
-        MITAAPIClient("api.local:8000")
-
+        AIKnowledgeAssistantClient("api.local:8000")

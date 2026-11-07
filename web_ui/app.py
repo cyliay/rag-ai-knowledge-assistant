@@ -1,4 +1,4 @@
-"""Streamlit entry point for the MITA presentation layer."""
+"""Streamlit entry point for the AI Knowledge Assistant presentation layer."""
 
 from __future__ import annotations
 
@@ -11,11 +11,11 @@ from web_ui.pages.documents import render as render_documents
 
 def main() -> None:
     st.set_page_config(
-        page_title="MITA AI Knowledge Assistant",
+        page_title="AI Knowledge Assistant",
         page_icon="📚",
         layout="wide",
     )
-    st.sidebar.title("MITA AI")
+    st.sidebar.title("AI Knowledge Assistant")
     st.sidebar.caption("Document-grounded academic assistance")
     st.sidebar.markdown(
         "[Open retrieval evaluation dashboard](http://127.0.0.1:8501)"

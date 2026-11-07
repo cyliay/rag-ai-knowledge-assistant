@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MITA RAG Evaluation Dataset",
+  "title": "AI Knowledge Assistant RAG Evaluation Dataset",
   "type": "object",
   "required": [
     "dataset_version",

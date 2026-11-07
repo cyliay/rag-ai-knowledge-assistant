@@ -3,8 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.database import Base, get_engine
-from app.models import Conversation, ConversationMessage, Document, DocumentPage
+from app.database import get_engine
 from app.routes.conversations import router as conversations_router
 from app.routes.ask import router as ask_router
 from app.routes.documents import router as documents_router
@@ -17,10 +16,6 @@ from app.services.llm import LLMConfigurationError, create_llm_service
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(
-        bind=get_engine(),
-        tables=[Document.__table__, DocumentPage.__table__],
-    )
     app.state.llm_service = None
     app.state.embedding_client = None
     try:
@@ -42,7 +37,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="MITA AI Knowledge Assistant",
+    title="AI Knowledge Assistant",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -58,7 +53,7 @@ app.include_router(ask_router)
 @app.get("/")
 def read_root() -> dict[str, str]:
     return {
-        "application": "MITA AI Knowledge Assistant",
+        "application": "AI Knowledge Assistant",
         "version": "0.1.0",
     }
 

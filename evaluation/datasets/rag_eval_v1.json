@@ -360,10 +360,10 @@
     {
       "id": "unsupported-05",
       "category": "unsupported",
-      "question": "Which AWS region and availability zones host the MITA application?",
+      "question": "Which AWS region and availability zones host the application?",
       "expected_answerability": "unanswerable",
       "expected_facts": [],
-      "abstention_reason": "The document defines AWS regions and availability zones but does not state where the MITA application is hosted.",
+      "abstention_reason": "The document defines AWS regions and availability zones but does not state where the application is hosted.",
       "relevant_sources": [
         {
           "document_id": 1,

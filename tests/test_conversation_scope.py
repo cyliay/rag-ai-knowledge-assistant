@@ -51,21 +51,21 @@ def scope_setup(
     with Session(engine) as session:
         indexed = Document(
             title="Indexed notes",
-            course="MITA 101",
+            course="AI 101",
             semester="Fall 2026",
             document_type="notes",
             filename="indexed.pdf",
         )
         second_indexed = Document(
             title="Second notes",
-            course="MITA 101",
+            course="AI 101",
             semester="Fall 2026",
             document_type="notes",
             filename="second.pdf",
         )
         unindexed = Document(
             title="Unindexed notes",
-            course="MITA 101",
+            course="AI 101",
             semester="Fall 2026",
             document_type="notes",
             filename="unindexed.pdf",

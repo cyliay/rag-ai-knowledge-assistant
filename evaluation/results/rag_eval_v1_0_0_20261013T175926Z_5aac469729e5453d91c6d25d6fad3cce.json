@@ -993,7 +993,7 @@
     {
       "question_id": "unsupported-05",
       "category": "unsupported",
-      "question": "Which AWS region and availability zones host the MITA application?",
+      "question": "Which AWS region and availability zones host the application?",
       "expected_answerability": "unanswerable",
       "expected_sources": [
         {
