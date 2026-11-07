@@ -1,0 +1,1042 @@
+{
+  "result_schema_version": "1.0.0",
+  "run_id": "5aac469729e5453d91c6d25d6fad3cce",
+  "evaluated_at": "2026-10-13T17:59:26Z",
+  "dataset_version": "1.0.0",
+  "dataset_document": {
+    "document_id": 1,
+    "title": "AWS Data Engineering",
+    "filename": "Big_Data_Cloud_Quiz1_39_Topics_Cheat_Sheet.pdf"
+  },
+  "top_k": 3,
+  "endpoint": "http://127.0.0.1:8000/search",
+  "summary": {
+    "questions_total": 20,
+    "successful_requests": 20,
+    "http_failures": 0,
+    "connection_failures": 0,
+    "evaluation_errors": 0,
+    "latency_ms": {
+      "mean": 189.811,
+      "median": 97.445,
+      "max": 1735.62
+    },
+    "answerable_retrieval_metrics": {
+      "questions_evaluated": 15,
+      "recall_at_k": {
+        "k": 3,
+        "value": 0.9666666666666667
+      },
+      "mrr": 0.9666666666666667
+    },
+    "unanswerable_retrieval_coverage": {
+      "questions_evaluated": 5,
+      "questions_with_any_retrieval": 5,
+      "coverage": 1.0,
+      "interpretation": "Measures whether search returned any chunks; it is not an abstention or answer-correctness metric."
+    },
+    "metric_scope": "Recall@K and MRR measure retrieval of labeled source chunks for answerable questions only; they do not measure generated-answer correctness or faithfulness."
+  },
+  "questions": [
+    {
+      "question_id": "fact-01",
+      "category": "straightforward_factual",
+      "question": "According to the notes, what does the customer mainly manage in PaaS and SaaS?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 0
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 1735.62,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.5630947762301174
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 2,
+          "text": "S area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.\n34. Shared Responsibility Model\nAWS = security OF cloud (physical\nfacilities,\nhardware/software/network/virtualization\ninfrastructure). Customer = security IN\ncloud for IaaS: guest OS patches, apps,\naccounts/permissions,\nVPC/firewall/security groups,\ndata/encryption, customer-installed\nsoftware.\n35. Computer Security Model\nEntities: user, program for user,\ngroups. Resources: services, storage,\ncompute cycles. Policy: business\ndecision about who has what access.\nMechanism: technology implementing\npolicy. Roles: grouped rights that\nusers/services can assume.\n36. Identity-based vs Resource-based\nIdentity-based: entity configured with\nrights to resources ('What can Alice\ndo?'). Resource-based: resource\nconfigured with entities allowed access\n('Who can access this resource?').\n37. Four A's\nAuthenticate = verify entity.",
+          "cosine_similarity": 0.43446123209365295
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 4,
+          "text": "45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.\nFAST MEMORY CHAIN: Cloud ->\nelastic/distributed -> Cloud Native\n-> containers/microservices/serverl\ness -> Agile -> CI -> Delivery\n(human approval) -> Deployment\n(automatic) -> DevOps -> Canary /\nA-B / Blue-Green.\n",
+          "cosine_similarity": 0.34807085217101297
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "fact-02",
+      "category": "straightforward_factual",
+      "question": "How often does the document say teams should merge for Continuous Integration, and what testing accompanies it?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 4
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 174.525,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 4,
+          "text": "load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration. Course\nexample: AWS Lambda; functions run\nfrom triggers (e.g., CloudWatch),\nperhaps with a DB.\nAGILE / CI / CD / DEVOPS - 18-24\n18. Agile Development\nIndividuals/interactions; self-organizing\nskilled teams; customer collaboration;\nfrequent working software;\naccommodate change; simplicity +\ntechnical excellence.\n19. Agile -> Continuous Integration\nAgile needs frequent\ndelivery/integration. Nightly builds +\nautomated testing became common ->\nCI.\n20. Continuous Integration\nMerge often, at least daily + extensive\nregression testing. Benefits: Avoid\nMerge Hell; always have a stable build.\n21. CI -> Continuous Deployment\nCI -> Continuous Delivery (software\nalways ready; human approval) -> with\nautomated testing + monitoring +\nrollback, remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds.",
+          "cosine_similarity": 0.5198798334562731
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 5,
+          "text": ", remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds. Key support:\ncomprehensive automated testing,\nmonitoring, rollback.\n23. DevOps\nDevelopment + Operations become a\nunified team. Typically used with\nmicroservices, but can also be used with\nmonoliths.\n24. Development process & CD\nA process built around frequent\nintegration/testing/delivery supports CD;\nAgile's frequent-delivery goal naturally\ndrives CI -> Delivery -> Deployment.\n",
+          "cosine_similarity": 0.45458105477207655
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE B - CASE STUDIES / AWS SECURITY / BIG DATA\nPage 2/2\nFACEBOOK / OANDA / DEVOPS -\n25-28\n25. Brooks' Law vs Facebook\nBrooks: adding people to a late\nproject makes it later. Facebook\nexperience differed: during study,\ndevelopers increased 20x and\ncodebase 50x while using continuous\ndeployment.\n26. Savor/Facebook observations\nCourse slide emphasizes successful\nscaling of developers/codebase with\ncontinuous deployment. Connect to\nfrequent integration, automation/testing,\nmonitoring, rapid deployment and\nsupporting process/organization.\nSource limit: deck does not contain\nevery lesson from the assigned Savor\ntalk/paper; review that reading for\ndetailed observations.\n27. OANDA: continuous vs\nwhite-labeled\nOANDA used continuous deployment;\nlarge-bank white-label customers did\nnot allow continuous deployment and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28.",
+          "cosine_similarity": 0.3846040368080139
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "fact-03",
+      "category": "straightforward_factual",
+      "question": "What does a hypervisor do, according to the virtualization section?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 2
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 89.251,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 2,
+          "text": "/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8. Virtualization\nA hypervisor virtualizes physical\nhardware so multiple virtual machines\ncan use one physical machine.\n9. Virtual Machines\nEach VM has virtual hardware + guest\nOS + app/dependencies. More elastic\nthan bare metal; VMs can be\nadded/released.\n10. Hypervisors\nType 1: directly on hardware. Type 2:\nruns on a host OS. Both enable guest\nOSs/VMs.\n11. Containers\nIllusion of dedicated OS while sharing\nunderlying OS. Container = app +\ndependencies; lighter/faster than VM.\n12. Docker\nPopular container system: automated\ncreation; Dockerfile;\nversioning/rollback; reuse; layers;\nshared container libraries.\n13. Linux controls for containers\nNamespaces limit what a process\nsees/can access. Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14.",
+          "cosine_similarity": 0.6231660393674421
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 1,
+          "text": "containers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4. When is Cloud appropriate?\nDemand varies; peak >> average;\ndemand unknown in advance; batch\nanalytics on large datasets; transfer risk\nof over-provisioning /\nunder-provisioning.\n5. Data-center design enabling cloud\nExtremely large-scale\ncommodity-computer data centers at\nlow-cost locations -> economies of\nscale and lower electricity/network/oper\nations/software/hardware costs.\n6. Cloud Computing definition\nAppearance of infinite computing\nresources on demand; no up-front\ncommitment; short-term pay-for-use;\neconomies of scale; multiplex\nworkloads; virtualization simplifies\noperations/increases utilization.\n7. Elasticity\nAbility for computing resources to adapt\nto changing demand. Cloud can\nadd/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8.",
+          "cosine_similarity": 0.3631470636304692
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 3,
+          "text": "Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14. Bare Metal vs VM vs Container\nBare: no elasticity; shared libs/conflicts;\nscale requires hardware. VM: virtualizes\nhardware; own OS/libs; GB; add/release\nVM. Container: virtualizes OS;\napp+deps; MB; fast startup; better\ncapacity use; supports component\nscaling.\nCLOUD-NATIVE ARCHITECTURE -\n15-17\n15. Microservices vs Monolith\nMonolith: components deployed/scaled\ntogether; overloaded component may\nrequire whole-app replication.\nMicroservices: small services can be\ndeployed/scaled individually.\n16. Orchestration\nNeeded as microservice deployments\ngrow in number/complexity: coordinate\ndeployment, monitoring,\nmanagement. Kubernetes manages\nclusters, pods, replicas, services/load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration.",
+          "cosine_similarity": 0.353211466052199
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "fact-04",
+      "category": "straightforward_factual",
+      "question": "What are the four A's of security listed in the document?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 3
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 80.858,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 2,
+          "text": "S area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.\n34. Shared Responsibility Model\nAWS = security OF cloud (physical\nfacilities,\nhardware/software/network/virtualization\ninfrastructure). Customer = security IN\ncloud for IaaS: guest OS patches, apps,\naccounts/permissions,\nVPC/firewall/security groups,\ndata/encryption, customer-installed\nsoftware.\n35. Computer Security Model\nEntities: user, program for user,\ngroups. Resources: services, storage,\ncompute cycles. Policy: business\ndecision about who has what access.\nMechanism: technology implementing\npolicy. Roles: grouped rights that\nusers/services can assume.\n36. Identity-based vs Resource-based\nIdentity-based: entity configured with\nrights to resources ('What can Alice\ndo?'). Resource-based: resource\nconfigured with entities allowed access\n('Who can access this resource?').\n37. Four A's\nAuthenticate = verify entity.",
+          "cosine_similarity": 0.4913911824589272
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 3,
+          "text": "can access this resource?').\n37. Four A's\nAuthenticate = verify entity. Authorize\n= allow access if permitted. Account =\nrecord access for billing/auditing. Audit\n= monitor for intrusion/misuse (4th A\nadded by Prof. Ordille).\n38. Principle of Least Privilege\nOnly give or use the necessary\nprivilege to accomplish the task.\nAvoid full/root privilege; do not give\nservices unnecessary admin rights;\nassume elevated privilege temporarily\nwhen needed.\nIAM Allow/Deny: professor points to\nAWS Academy Module 4 IAM\nPermissions slide; exact processing rule\nis not contained in the uploaded decks,\nso review that slide.\nBIG DATA - 39\n39. Company big-data examples\nBe ready to explain a company case\nusing (1) the application fielded and\n(2) the technology used. Course\nassignment source: Marr, Big Data in\nPractice (45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.",
+          "cosine_similarity": 0.32987505197525024
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.25590334867855047
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    },
+    {
+      "question_id": "fact-05",
+      "category": "straightforward_factual",
+      "question": "In the shared responsibility model, what does AWS secure and what does the customer secure for IaaS?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 2
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 93.428,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 2,
+          "text": "S area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.\n34. Shared Responsibility Model\nAWS = security OF cloud (physical\nfacilities,\nhardware/software/network/virtualization\ninfrastructure). Customer = security IN\ncloud for IaaS: guest OS patches, apps,\naccounts/permissions,\nVPC/firewall/security groups,\ndata/encryption, customer-installed\nsoftware.\n35. Computer Security Model\nEntities: user, program for user,\ngroups. Resources: services, storage,\ncompute cycles. Policy: business\ndecision about who has what access.\nMechanism: technology implementing\npolicy. Roles: grouped rights that\nusers/services can assume.\n36. Identity-based vs Resource-based\nIdentity-based: entity configured with\nrights to resources ('What can Alice\ndo?'). Resource-based: resource\nconfigured with entities allowed access\n('Who can access this resource?').\n37. Four A's\nAuthenticate = verify entity.",
+          "cosine_similarity": 0.6705500679880352
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 3,
+          "text": "can access this resource?').\n37. Four A's\nAuthenticate = verify entity. Authorize\n= allow access if permitted. Account =\nrecord access for billing/auditing. Audit\n= monitor for intrusion/misuse (4th A\nadded by Prof. Ordille).\n38. Principle of Least Privilege\nOnly give or use the necessary\nprivilege to accomplish the task.\nAvoid full/root privilege; do not give\nservices unnecessary admin rights;\nassume elevated privilege temporarily\nwhen needed.\nIAM Allow/Deny: professor points to\nAWS Academy Module 4 IAM\nPermissions slide; exact processing rule\nis not contained in the uploaded decks,\nso review that slide.\nBIG DATA - 39\n39. Company big-data examples\nBe ready to explain a company case\nusing (1) the application fielded and\n(2) the technology used. Course\nassignment source: Marr, Big Data in\nPractice (45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.",
+          "cosine_similarity": 0.47961121797561646
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.46693894070023023
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "para-01",
+      "category": "paraphrased",
+      "question": "When might renting cloud capacity be a better fit than sizing for a fixed peak?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 1
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 170.099,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 1,
+          "text": "containers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4. When is Cloud appropriate?\nDemand varies; peak >> average;\ndemand unknown in advance; batch\nanalytics on large datasets; transfer risk\nof over-provisioning /\nunder-provisioning.\n5. Data-center design enabling cloud\nExtremely large-scale\ncommodity-computer data centers at\nlow-cost locations -> economies of\nscale and lower electricity/network/oper\nations/software/hardware costs.\n6. Cloud Computing definition\nAppearance of infinite computing\nresources on demand; no up-front\ncommitment; short-term pay-for-use;\neconomies of scale; multiplex\nworkloads; virtualization simplifies\noperations/increases utilization.\n7. Elasticity\nAbility for computing resources to adapt\nto changing demand. Cloud can\nadd/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8.",
+          "cosine_similarity": 0.5012403130531347
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.47132235765457486
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 3,
+          "text": "Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14. Bare Metal vs VM vs Container\nBare: no elasticity; shared libs/conflicts;\nscale requires hardware. VM: virtualizes\nhardware; own OS/libs; GB; add/release\nVM. Container: virtualizes OS;\napp+deps; MB; fast startup; better\ncapacity use; supports component\nscaling.\nCLOUD-NATIVE ARCHITECTURE -\n15-17\n15. Microservices vs Monolith\nMonolith: components deployed/scaled\ntogether; overloaded component may\nrequire whole-app replication.\nMicroservices: small services can be\ndeployed/scaled individually.\n16. Orchestration\nNeeded as microservice deployments\ngrow in number/complexity: coordinate\ndeployment, monitoring,\nmanagement. Kubernetes manages\nclusters, pods, replicas, services/load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration.",
+          "cosine_similarity": 0.39842199673784395
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "para-02",
+      "category": "paraphrased",
+      "question": "Why might a team choose a container instead of a virtual machine for an application?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 2
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 3
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 83.625,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 2,
+          "text": "/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8. Virtualization\nA hypervisor virtualizes physical\nhardware so multiple virtual machines\ncan use one physical machine.\n9. Virtual Machines\nEach VM has virtual hardware + guest\nOS + app/dependencies. More elastic\nthan bare metal; VMs can be\nadded/released.\n10. Hypervisors\nType 1: directly on hardware. Type 2:\nruns on a host OS. Both enable guest\nOSs/VMs.\n11. Containers\nIllusion of dedicated OS while sharing\nunderlying OS. Container = app +\ndependencies; lighter/faster than VM.\n12. Docker\nPopular container system: automated\ncreation; Dockerfile;\nversioning/rollback; reuse; layers;\nshared container libraries.\n13. Linux controls for containers\nNamespaces limit what a process\nsees/can access. Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14.",
+          "cosine_similarity": 0.609306747553356
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 1,
+          "text": "containers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4. When is Cloud appropriate?\nDemand varies; peak >> average;\ndemand unknown in advance; batch\nanalytics on large datasets; transfer risk\nof over-provisioning /\nunder-provisioning.\n5. Data-center design enabling cloud\nExtremely large-scale\ncommodity-computer data centers at\nlow-cost locations -> economies of\nscale and lower electricity/network/oper\nations/software/hardware costs.\n6. Cloud Computing definition\nAppearance of infinite computing\nresources on demand; no up-front\ncommitment; short-term pay-for-use;\neconomies of scale; multiplex\nworkloads; virtualization simplifies\noperations/increases utilization.\n7. Elasticity\nAbility for computing resources to adapt\nto changing demand. Cloud can\nadd/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8.",
+          "cosine_similarity": 0.4706123593997087
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 3,
+          "text": "Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14. Bare Metal vs VM vs Container\nBare: no elasticity; shared libs/conflicts;\nscale requires hardware. VM: virtualizes\nhardware; own OS/libs; GB; add/release\nVM. Container: virtualizes OS;\napp+deps; MB; fast startup; better\ncapacity use; supports component\nscaling.\nCLOUD-NATIVE ARCHITECTURE -\n15-17\n15. Microservices vs Monolith\nMonolith: components deployed/scaled\ntogether; overloaded component may\nrequire whole-app replication.\nMicroservices: small services can be\ndeployed/scaled individually.\n16. Orchestration\nNeeded as microservice deployments\ngrow in number/complexity: coordinate\ndeployment, monitoring,\nmanagement. Kubernetes manages\nclusters, pods, replicas, services/load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration.",
+          "cosine_similarity": 0.468432824080115
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "para-03",
+      "category": "paraphrased",
+      "question": "What happens after a deployment pipeline succeeds when the team has removed the manual approval step?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 5
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 86.409,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 5,
+          "text": ", remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds. Key support:\ncomprehensive automated testing,\nmonitoring, rollback.\n23. DevOps\nDevelopment + Operations become a\nunified team. Typically used with\nmicroservices, but can also be used with\nmonoliths.\n24. Development process & CD\nA process built around frequent\nintegration/testing/delivery supports CD;\nAgile's frequent-delivery goal naturally\ndrives CI -> Delivery -> Deployment.\n",
+          "cosine_similarity": 0.5396496927946999
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 1,
+          "text": "and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28. Benefits of DevOps\nUnified Development + Operations\nsupports frequent deployment, release\nautomation/orchestration, infrastructure\nmonitoring and operational feedback.\nCUSTOMER EXPERIMENTATION -\n29-32\n29. Experimentation with customers\nWork/experiment with customers to\nlearn what they need/want/prefer and\nwill use/buy, including unspoken\nneeds.\n30. Canary Testing\nEvaluate whether a new version is\nsatisfactory: expose it to a small group\nof real customers and see whether it\nfails.\n31. A/B Testing\nCompare two options to evaluate\nwhich customers prefer.\n32. Blue-Green Deployment\nGradually move everyone from old Blue\nto newer Green; can withdraw Green if\nit does not work out.\nAWS INFRASTRUCTURE &\nSECURITY - 33-38\n33. Region / AZ / Data Center\nHierarchy: Region -> Availability Zones\n-> Data Centers. Region = geographic\nAWS area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.",
+          "cosine_similarity": 0.39694796195471194
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 4,
+          "text": "load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration. Course\nexample: AWS Lambda; functions run\nfrom triggers (e.g., CloudWatch),\nperhaps with a DB.\nAGILE / CI / CD / DEVOPS - 18-24\n18. Agile Development\nIndividuals/interactions; self-organizing\nskilled teams; customer collaboration;\nfrequent working software;\naccommodate change; simplicity +\ntechnical excellence.\n19. Agile -> Continuous Integration\nAgile needs frequent\ndelivery/integration. Nightly builds +\nautomated testing became common ->\nCI.\n20. Continuous Integration\nMerge often, at least daily + extensive\nregression testing. Benefits: Avoid\nMerge Hell; always have a stable build.\n21. CI -> Continuous Deployment\nCI -> Continuous Delivery (software\nalways ready; human approval) -> with\nautomated testing + monitoring +\nrollback, remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds.",
+          "cosine_similarity": 0.31839672679891384
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "para-04",
+      "category": "paraphrased",
+      "question": "How does the document distinguish scaling a monolith from scaling microservices?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 3
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 81.48,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 3,
+          "text": "Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14. Bare Metal vs VM vs Container\nBare: no elasticity; shared libs/conflicts;\nscale requires hardware. VM: virtualizes\nhardware; own OS/libs; GB; add/release\nVM. Container: virtualizes OS;\napp+deps; MB; fast startup; better\ncapacity use; supports component\nscaling.\nCLOUD-NATIVE ARCHITECTURE -\n15-17\n15. Microservices vs Monolith\nMonolith: components deployed/scaled\ntogether; overloaded component may\nrequire whole-app replication.\nMicroservices: small services can be\ndeployed/scaled individually.\n16. Orchestration\nNeeded as microservice deployments\ngrow in number/complexity: coordinate\ndeployment, monitoring,\nmanagement. Kubernetes manages\nclusters, pods, replicas, services/load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration.",
+          "cosine_similarity": 0.5540519090921914
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 4,
+          "text": "load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration. Course\nexample: AWS Lambda; functions run\nfrom triggers (e.g., CloudWatch),\nperhaps with a DB.\nAGILE / CI / CD / DEVOPS - 18-24\n18. Agile Development\nIndividuals/interactions; self-organizing\nskilled teams; customer collaboration;\nfrequent working software;\naccommodate change; simplicity +\ntechnical excellence.\n19. Agile -> Continuous Integration\nAgile needs frequent\ndelivery/integration. Nightly builds +\nautomated testing became common ->\nCI.\n20. Continuous Integration\nMerge often, at least daily + extensive\nregression testing. Benefits: Avoid\nMerge Hell; always have a stable build.\n21. CI -> Continuous Deployment\nCI -> Continuous Delivery (software\nalways ready; human approval) -> with\nautomated testing + monitoring +\nrollback, remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds.",
+          "cosine_similarity": 0.3933411123352928
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.3536860346794153
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "para-05",
+      "category": "paraphrased",
+      "question": "How do canary testing and A/B testing differ in the customer-experimentation notes?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 1
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 63.133,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 1,
+          "text": "and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28. Benefits of DevOps\nUnified Development + Operations\nsupports frequent deployment, release\nautomation/orchestration, infrastructure\nmonitoring and operational feedback.\nCUSTOMER EXPERIMENTATION -\n29-32\n29. Experimentation with customers\nWork/experiment with customers to\nlearn what they need/want/prefer and\nwill use/buy, including unspoken\nneeds.\n30. Canary Testing\nEvaluate whether a new version is\nsatisfactory: expose it to a small group\nof real customers and see whether it\nfails.\n31. A/B Testing\nCompare two options to evaluate\nwhich customers prefer.\n32. Blue-Green Deployment\nGradually move everyone from old Blue\nto newer Green; can withdraw Green if\nit does not work out.\nAWS INFRASTRUCTURE &\nSECURITY - 33-38\n33. Region / AZ / Data Center\nHierarchy: Region -> Availability Zones\n-> Data Centers. Region = geographic\nAWS area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.",
+          "cosine_similarity": 0.387780975931316
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE B - CASE STUDIES / AWS SECURITY / BIG DATA\nPage 2/2\nFACEBOOK / OANDA / DEVOPS -\n25-28\n25. Brooks' Law vs Facebook\nBrooks: adding people to a late\nproject makes it later. Facebook\nexperience differed: during study,\ndevelopers increased 20x and\ncodebase 50x while using continuous\ndeployment.\n26. Savor/Facebook observations\nCourse slide emphasizes successful\nscaling of developers/codebase with\ncontinuous deployment. Connect to\nfrequent integration, automation/testing,\nmonitoring, rapid deployment and\nsupporting process/organization.\nSource limit: deck does not contain\nevery lesson from the assigned Savor\ntalk/paper; review that reading for\ndetailed observations.\n27. OANDA: continuous vs\nwhite-labeled\nOANDA used continuous deployment;\nlarge-bank white-label customers did\nnot allow continuous deployment and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28.",
+          "cosine_similarity": 0.36109012365341187
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.2811844218483228
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "multi-01",
+      "category": "difficult_multi_concept",
+      "question": "Trace the document's path from Agile development to deployment, including the role of the approval gate.",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 4
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 5
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 82.674,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 5,
+          "text": ", remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds. Key support:\ncomprehensive automated testing,\nmonitoring, rollback.\n23. DevOps\nDevelopment + Operations become a\nunified team. Typically used with\nmicroservices, but can also be used with\nmonoliths.\n24. Development process & CD\nA process built around frequent\nintegration/testing/delivery supports CD;\nAgile's frequent-delivery goal naturally\ndrives CI -> Delivery -> Deployment.\n",
+          "cosine_similarity": 0.5015883445739782
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE B - CASE STUDIES / AWS SECURITY / BIG DATA\nPage 2/2\nFACEBOOK / OANDA / DEVOPS -\n25-28\n25. Brooks' Law vs Facebook\nBrooks: adding people to a late\nproject makes it later. Facebook\nexperience differed: during study,\ndevelopers increased 20x and\ncodebase 50x while using continuous\ndeployment.\n26. Savor/Facebook observations\nCourse slide emphasizes successful\nscaling of developers/codebase with\ncontinuous deployment. Connect to\nfrequent integration, automation/testing,\nmonitoring, rapid deployment and\nsupporting process/organization.\nSource limit: deck does not contain\nevery lesson from the assigned Savor\ntalk/paper; review that reading for\ndetailed observations.\n27. OANDA: continuous vs\nwhite-labeled\nOANDA used continuous deployment;\nlarge-bank white-label customers did\nnot allow continuous deployment and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28.",
+          "cosine_similarity": 0.3623910166258233
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 1,
+          "text": "and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28. Benefits of DevOps\nUnified Development + Operations\nsupports frequent deployment, release\nautomation/orchestration, infrastructure\nmonitoring and operational feedback.\nCUSTOMER EXPERIMENTATION -\n29-32\n29. Experimentation with customers\nWork/experiment with customers to\nlearn what they need/want/prefer and\nwill use/buy, including unspoken\nneeds.\n30. Canary Testing\nEvaluate whether a new version is\nsatisfactory: expose it to a small group\nof real customers and see whether it\nfails.\n31. A/B Testing\nCompare two options to evaluate\nwhich customers prefer.\n32. Blue-Green Deployment\nGradually move everyone from old Blue\nto newer Green; can withdraw Green if\nit does not work out.\nAWS INFRASTRUCTURE &\nSECURITY - 33-38\n33. Region / AZ / Data Center\nHierarchy: Region -> Availability Zones\n-> Data Centers. Region = geographic\nAWS area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.",
+          "cosine_similarity": 0.34789058696245445
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 0.5,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "multi-02",
+      "category": "difficult_multi_concept",
+      "question": "Compare bare metal, virtual machines, and containers in terms of operating-system isolation, scale, and deployment characteristics.",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 2
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 3
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 100.475,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 2,
+          "text": "/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8. Virtualization\nA hypervisor virtualizes physical\nhardware so multiple virtual machines\ncan use one physical machine.\n9. Virtual Machines\nEach VM has virtual hardware + guest\nOS + app/dependencies. More elastic\nthan bare metal; VMs can be\nadded/released.\n10. Hypervisors\nType 1: directly on hardware. Type 2:\nruns on a host OS. Both enable guest\nOSs/VMs.\n11. Containers\nIllusion of dedicated OS while sharing\nunderlying OS. Container = app +\ndependencies; lighter/faster than VM.\n12. Docker\nPopular container system: automated\ncreation; Dockerfile;\nversioning/rollback; reuse; layers;\nshared container libraries.\n13. Linux controls for containers\nNamespaces limit what a process\nsees/can access. Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14.",
+          "cosine_similarity": 0.6654683748166796
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 3,
+          "text": "Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14. Bare Metal vs VM vs Container\nBare: no elasticity; shared libs/conflicts;\nscale requires hardware. VM: virtualizes\nhardware; own OS/libs; GB; add/release\nVM. Container: virtualizes OS;\napp+deps; MB; fast startup; better\ncapacity use; supports component\nscaling.\nCLOUD-NATIVE ARCHITECTURE -\n15-17\n15. Microservices vs Monolith\nMonolith: components deployed/scaled\ntogether; overloaded component may\nrequire whole-app replication.\nMicroservices: small services can be\ndeployed/scaled individually.\n16. Orchestration\nNeeded as microservice deployments\ngrow in number/complexity: coordinate\ndeployment, monitoring,\nmanagement. Kubernetes manages\nclusters, pods, replicas, services/load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration.",
+          "cosine_similarity": 0.6076999435067153
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 1,
+          "text": "containers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4. When is Cloud appropriate?\nDemand varies; peak >> average;\ndemand unknown in advance; batch\nanalytics on large datasets; transfer risk\nof over-provisioning /\nunder-provisioning.\n5. Data-center design enabling cloud\nExtremely large-scale\ncommodity-computer data centers at\nlow-cost locations -> economies of\nscale and lower electricity/network/oper\nations/software/hardware costs.\n6. Cloud Computing definition\nAppearance of infinite computing\nresources on demand; no up-front\ncommitment; short-term pay-for-use;\neconomies of scale; multiplex\nworkloads; virtualization simplifies\noperations/increases utilization.\n7. Elasticity\nAbility for computing resources to adapt\nto changing demand. Cloud can\nadd/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8.",
+          "cosine_similarity": 0.5209071946684843
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "multi-03",
+      "category": "difficult_multi_concept",
+      "question": "For a workload with unpredictable peaks and large batch analytics, what cloud suitability and trade-offs does the document identify?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 0
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 1
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 104.773,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 1,
+          "text": "containers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4. When is Cloud appropriate?\nDemand varies; peak >> average;\ndemand unknown in advance; batch\nanalytics on large datasets; transfer risk\nof over-provisioning /\nunder-provisioning.\n5. Data-center design enabling cloud\nExtremely large-scale\ncommodity-computer data centers at\nlow-cost locations -> economies of\nscale and lower electricity/network/oper\nations/software/hardware costs.\n6. Cloud Computing definition\nAppearance of infinite computing\nresources on demand; no up-front\ncommitment; short-term pay-for-use;\neconomies of scale; multiplex\nworkloads; virtualization simplifies\noperations/increases utilization.\n7. Elasticity\nAbility for computing resources to adapt\nto changing demand. Cloud can\nadd/release virtualized resources as\nworkload changes.\nVIRTUALIZATION & CONTAINERS -\n8-14\n8.",
+          "cosine_similarity": 0.45733833058705
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 4,
+          "text": "45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.\nFAST MEMORY CHAIN: Cloud ->\nelastic/distributed -> Cloud Native\n-> containers/microservices/serverl\ness -> Agile -> CI -> Delivery\n(human approval) -> Deployment\n(automatic) -> DevOps -> Canary /\nA-B / Blue-Green.\n",
+          "cosine_similarity": 0.43897373792450867
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.425965960381387
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "multi-04",
+      "category": "difficult_multi_concept",
+      "question": "What scaling observation does the document attribute to the Facebook study, and which delivery practices does it connect to successful scaling?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 0
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 95.45,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE B - CASE STUDIES / AWS SECURITY / BIG DATA\nPage 2/2\nFACEBOOK / OANDA / DEVOPS -\n25-28\n25. Brooks' Law vs Facebook\nBrooks: adding people to a late\nproject makes it later. Facebook\nexperience differed: during study,\ndevelopers increased 20x and\ncodebase 50x while using continuous\ndeployment.\n26. Savor/Facebook observations\nCourse slide emphasizes successful\nscaling of developers/codebase with\ncontinuous deployment. Connect to\nfrequent integration, automation/testing,\nmonitoring, rapid deployment and\nsupporting process/organization.\nSource limit: deck does not contain\nevery lesson from the assigned Savor\ntalk/paper; review that reading for\ndetailed observations.\n27. OANDA: continuous vs\nwhite-labeled\nOANDA used continuous deployment;\nlarge-bank white-label customers did\nnot allow continuous deployment and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28.",
+          "cosine_similarity": 0.5687601566314697
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.27427639211871624
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 3,
+          "text": "Professor's term:\ncontrol spaces (cspaces) limit\nCPU/memory consumption.\n14. Bare Metal vs VM vs Container\nBare: no elasticity; shared libs/conflicts;\nscale requires hardware. VM: virtualizes\nhardware; own OS/libs; GB; add/release\nVM. Container: virtualizes OS;\napp+deps; MB; fast startup; better\ncapacity use; supports component\nscaling.\nCLOUD-NATIVE ARCHITECTURE -\n15-17\n15. Microservices vs Monolith\nMonolith: components deployed/scaled\ntogether; overloaded component may\nrequire whole-app replication.\nMicroservices: small services can be\ndeployed/scaled individually.\n16. Orchestration\nNeeded as microservice deployments\ngrow in number/complexity: coordinate\ndeployment, monitoring,\nmanagement. Kubernetes manages\nclusters, pods, replicas, services/load\nbalancing.\n17. Serverless Computing\nAnother approach to microservices\nbesides container orchestration.",
+          "cosine_similarity": 0.2698965692396862
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "multi-05",
+      "category": "difficult_multi_concept",
+      "question": "How do the security model's policy/mechanism concepts relate to the shared-responsibility and least-privilege guidance?",
+      "expected_answerability": "answerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 2
+        },
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 3
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 82.166,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 2,
+          "text": "S area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.\n34. Shared Responsibility Model\nAWS = security OF cloud (physical\nfacilities,\nhardware/software/network/virtualization\ninfrastructure). Customer = security IN\ncloud for IaaS: guest OS patches, apps,\naccounts/permissions,\nVPC/firewall/security groups,\ndata/encryption, customer-installed\nsoftware.\n35. Computer Security Model\nEntities: user, program for user,\ngroups. Resources: services, storage,\ncompute cycles. Policy: business\ndecision about who has what access.\nMechanism: technology implementing\npolicy. Roles: grouped rights that\nusers/services can assume.\n36. Identity-based vs Resource-based\nIdentity-based: entity configured with\nrights to resources ('What can Alice\ndo?'). Resource-based: resource\nconfigured with entities allowed access\n('Who can access this resource?').\n37. Four A's\nAuthenticate = verify entity.",
+          "cosine_similarity": 0.5331896821743449
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 3,
+          "text": "can access this resource?').\n37. Four A's\nAuthenticate = verify entity. Authorize\n= allow access if permitted. Account =\nrecord access for billing/auditing. Audit\n= monitor for intrusion/misuse (4th A\nadded by Prof. Ordille).\n38. Principle of Least Privilege\nOnly give or use the necessary\nprivilege to accomplish the task.\nAvoid full/root privilege; do not give\nservices unnecessary admin rights;\nassume elevated privilege temporarily\nwhen needed.\nIAM Allow/Deny: professor points to\nAWS Academy Module 4 IAM\nPermissions slide; exact processing rule\nis not contained in the uploaded decks,\nso review that slide.\nBIG DATA - 39\n39. Company big-data examples\nBe ready to explain a company case\nusing (1) the application fielded and\n(2) the technology used. Course\nassignment source: Marr, Big Data in\nPractice (45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.",
+          "cosine_similarity": 0.26767513155937195
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.20213277352647663
+        }
+      ],
+      "metrics": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "question_id": "unsupported-01",
+      "category": "unsupported",
+      "question": "What exact processing rule does AWS use when an IAM identity policy contains both Allow and Deny statements?",
+      "expected_answerability": "unanswerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 3
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 99.44,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 2,
+          "text": "S area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.\n34. Shared Responsibility Model\nAWS = security OF cloud (physical\nfacilities,\nhardware/software/network/virtualization\ninfrastructure). Customer = security IN\ncloud for IaaS: guest OS patches, apps,\naccounts/permissions,\nVPC/firewall/security groups,\ndata/encryption, customer-installed\nsoftware.\n35. Computer Security Model\nEntities: user, program for user,\ngroups. Resources: services, storage,\ncompute cycles. Policy: business\ndecision about who has what access.\nMechanism: technology implementing\npolicy. Roles: grouped rights that\nusers/services can assume.\n36. Identity-based vs Resource-based\nIdentity-based: entity configured with\nrights to resources ('What can Alice\ndo?'). Resource-based: resource\nconfigured with entities allowed access\n('Who can access this resource?').\n37. Four A's\nAuthenticate = verify entity.",
+          "cosine_similarity": 0.5376724876360612
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 3,
+          "text": "can access this resource?').\n37. Four A's\nAuthenticate = verify entity. Authorize\n= allow access if permitted. Account =\nrecord access for billing/auditing. Audit\n= monitor for intrusion/misuse (4th A\nadded by Prof. Ordille).\n38. Principle of Least Privilege\nOnly give or use the necessary\nprivilege to accomplish the task.\nAvoid full/root privilege; do not give\nservices unnecessary admin rights;\nassume elevated privilege temporarily\nwhen needed.\nIAM Allow/Deny: professor points to\nAWS Academy Module 4 IAM\nPermissions slide; exact processing rule\nis not contained in the uploaded decks,\nso review that slide.\nBIG DATA - 39\n39. Company big-data examples\nBe ready to explain a company case\nusing (1) the application fielded and\n(2) the technology used. Course\nassignment source: Marr, Big Data in\nPractice (45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.",
+          "cosine_similarity": 0.43986833095550537
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.26635645427444354
+        }
+      ],
+      "metrics": {
+        "retrieval_coverage": true
+      }
+    },
+    {
+      "question_id": "unsupported-02",
+      "category": "unsupported",
+      "question": "List every detailed lesson from the assigned Savor talk or paper about Facebook's continuous-deployment practices.",
+      "expected_answerability": "unanswerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 0
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 174.527,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE B - CASE STUDIES / AWS SECURITY / BIG DATA\nPage 2/2\nFACEBOOK / OANDA / DEVOPS -\n25-28\n25. Brooks' Law vs Facebook\nBrooks: adding people to a late\nproject makes it later. Facebook\nexperience differed: during study,\ndevelopers increased 20x and\ncodebase 50x while using continuous\ndeployment.\n26. Savor/Facebook observations\nCourse slide emphasizes successful\nscaling of developers/codebase with\ncontinuous deployment. Connect to\nfrequent integration, automation/testing,\nmonitoring, rapid deployment and\nsupporting process/organization.\nSource limit: deck does not contain\nevery lesson from the assigned Savor\ntalk/paper; review that reading for\ndetailed observations.\n27. OANDA: continuous vs\nwhite-labeled\nOANDA used continuous deployment;\nlarge-bank white-label customers did\nnot allow continuous deployment and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28.",
+          "cosine_similarity": 0.6506141424179077
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 5,
+          "text": ", remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds. Key support:\ncomprehensive automated testing,\nmonitoring, rollback.\n23. DevOps\nDevelopment + Operations become a\nunified team. Typically used with\nmicroservices, but can also be used with\nmonoliths.\n24. Development process & CD\nA process built around frequent\nintegration/testing/delivery supports CD;\nAgile's frequent-delivery goal naturally\ndrives CI -> Delivery -> Deployment.\n",
+          "cosine_similarity": 0.37811843287238944
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 4,
+          "text": "45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.\nFAST MEMORY CHAIN: Cloud ->\nelastic/distributed -> Cloud Native\n-> containers/microservices/serverl\ness -> Agile -> CI -> Delivery\n(human approval) -> Deployment\n(automatic) -> DevOps -> Canary /\nA-B / Blue-Green.\n",
+          "cosine_similarity": 0.303942808626378
+        }
+      ],
+      "metrics": {
+        "retrieval_coverage": true
+      }
+    },
+    {
+      "question_id": "unsupported-03",
+      "category": "unsupported",
+      "question": "By what exact percentage did Facebook's use of continuous deployment reduce operating costs?",
+      "expected_answerability": "unanswerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 0
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 137.438,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE B - CASE STUDIES / AWS SECURITY / BIG DATA\nPage 2/2\nFACEBOOK / OANDA / DEVOPS -\n25-28\n25. Brooks' Law vs Facebook\nBrooks: adding people to a late\nproject makes it later. Facebook\nexperience differed: during study,\ndevelopers increased 20x and\ncodebase 50x while using continuous\ndeployment.\n26. Savor/Facebook observations\nCourse slide emphasizes successful\nscaling of developers/codebase with\ncontinuous deployment. Connect to\nfrequent integration, automation/testing,\nmonitoring, rapid deployment and\nsupporting process/organization.\nSource limit: deck does not contain\nevery lesson from the assigned Savor\ntalk/paper; review that reading for\ndetailed observations.\n27. OANDA: continuous vs\nwhite-labeled\nOANDA used continuous deployment;\nlarge-bank white-label customers did\nnot allow continuous deployment and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28.",
+          "cosine_similarity": 0.6302965879440308
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 1,
+          "text": "and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28. Benefits of DevOps\nUnified Development + Operations\nsupports frequent deployment, release\nautomation/orchestration, infrastructure\nmonitoring and operational feedback.\nCUSTOMER EXPERIMENTATION -\n29-32\n29. Experimentation with customers\nWork/experiment with customers to\nlearn what they need/want/prefer and\nwill use/buy, including unspoken\nneeds.\n30. Canary Testing\nEvaluate whether a new version is\nsatisfactory: expose it to a small group\nof real customers and see whether it\nfails.\n31. A/B Testing\nCompare two options to evaluate\nwhich customers prefer.\n32. Blue-Green Deployment\nGradually move everyone from old Blue\nto newer Green; can withdraw Green if\nit does not work out.\nAWS INFRASTRUCTURE &\nSECURITY - 33-38\n33. Region / AZ / Data Center\nHierarchy: Region -> Availability Zones\n-> Data Centers. Region = geographic\nAWS area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.",
+          "cosine_similarity": 0.3557791219883897
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 5,
+          "text": ", remove approval gate ->\nContinuous Deployment.\n22. Continuous Deployment\nAutomatically deploy software after\npipeline succeeds. Key support:\ncomprehensive automated testing,\nmonitoring, rollback.\n23. DevOps\nDevelopment + Operations become a\nunified team. Typically used with\nmicroservices, but can also be used with\nmonoliths.\n24. Development process & CD\nA process built around frequent\nintegration/testing/delivery supports CD;\nAgile's frequent-delivery goal naturally\ndrives CI -> Delivery -> Deployment.\n",
+          "cosine_similarity": 0.3503022283135523
+        }
+      ],
+      "metrics": {
+        "retrieval_coverage": true
+      }
+    },
+    {
+      "question_id": "unsupported-04",
+      "category": "unsupported",
+      "question": "Which company did this student choose for their in-class big-data presentation?",
+      "expected_answerability": "unanswerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 4
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 134.72,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 3,
+          "text": "can access this resource?').\n37. Four A's\nAuthenticate = verify entity. Authorize\n= allow access if permitted. Account =\nrecord access for billing/auditing. Audit\n= monitor for intrusion/misuse (4th A\nadded by Prof. Ordille).\n38. Principle of Least Privilege\nOnly give or use the necessary\nprivilege to accomplish the task.\nAvoid full/root privilege; do not give\nservices unnecessary admin rights;\nassume elevated privilege temporarily\nwhen needed.\nIAM Allow/Deny: professor points to\nAWS Academy Module 4 IAM\nPermissions slide; exact processing rule\nis not contained in the uploaded decks,\nso review that slide.\nBIG DATA - 39\n39. Company big-data examples\nBe ready to explain a company case\nusing (1) the application fielded and\n(2) the technology used. Course\nassignment source: Marr, Big Data in\nPractice (45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.",
+          "cosine_similarity": 0.4093143939971924
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE B - CASE STUDIES / AWS SECURITY / BIG DATA\nPage 2/2\nFACEBOOK / OANDA / DEVOPS -\n25-28\n25. Brooks' Law vs Facebook\nBrooks: adding people to a late\nproject makes it later. Facebook\nexperience differed: during study,\ndevelopers increased 20x and\ncodebase 50x while using continuous\ndeployment.\n26. Savor/Facebook observations\nCourse slide emphasizes successful\nscaling of developers/codebase with\ncontinuous deployment. Connect to\nfrequent integration, automation/testing,\nmonitoring, rapid deployment and\nsupporting process/organization.\nSource limit: deck does not contain\nevery lesson from the assigned Savor\ntalk/paper; review that reading for\ndetailed observations.\n27. OANDA: continuous vs\nwhite-labeled\nOANDA used continuous deployment;\nlarge-bank white-label customers did\nnot allow continuous deployment and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28.",
+          "cosine_similarity": 0.2898935079574585
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 4,
+          "text": "45 company cases). Use your\nclass presentation/company case as the\nconcrete example you know best.\nFAST MEMORY CHAIN: Cloud ->\nelastic/distributed -> Cloud Native\n-> containers/microservices/serverl\ness -> Agile -> CI -> Delivery\n(human approval) -> Deployment\n(automatic) -> DevOps -> Canary /\nA-B / Blue-Green.\n",
+          "cosine_similarity": 0.28334597597557254
+        }
+      ],
+      "metrics": {
+        "retrieval_coverage": true
+      }
+    },
+    {
+      "question_id": "unsupported-05",
+      "category": "unsupported",
+      "question": "Which AWS region and availability zones host the application?",
+      "expected_answerability": "unanswerable",
+      "expected_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 2
+        }
+      ],
+      "status": "success",
+      "http_status": 200,
+      "latency_ms": 126.137,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 2,
+          "text": "S area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.\n34. Shared Responsibility Model\nAWS = security OF cloud (physical\nfacilities,\nhardware/software/network/virtualization\ninfrastructure). Customer = security IN\ncloud for IaaS: guest OS patches, apps,\naccounts/permissions,\nVPC/firewall/security groups,\ndata/encryption, customer-installed\nsoftware.\n35. Computer Security Model\nEntities: user, program for user,\ngroups. Resources: services, storage,\ncompute cycles. Policy: business\ndecision about who has what access.\nMechanism: technology implementing\npolicy. Roles: grouped rights that\nusers/services can assume.\n36. Identity-based vs Resource-based\nIdentity-based: entity configured with\nrights to resources ('What can Alice\ndo?'). Resource-based: resource\nconfigured with entities allowed access\n('Who can access this resource?').\n37. Four A's\nAuthenticate = verify entity.",
+          "cosine_similarity": 0.42267176969815745
+        },
+        {
+          "rank": 2,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 2,
+          "chunk_index": 1,
+          "text": "and\ninstead received software releases to\ndeploy themselves. Compare frequent\nautomated change vs controlled release\ndeployment.\n28. Benefits of DevOps\nUnified Development + Operations\nsupports frequent deployment, release\nautomation/orchestration, infrastructure\nmonitoring and operational feedback.\nCUSTOMER EXPERIMENTATION -\n29-32\n29. Experimentation with customers\nWork/experiment with customers to\nlearn what they need/want/prefer and\nwill use/buy, including unspoken\nneeds.\n30. Canary Testing\nEvaluate whether a new version is\nsatisfactory: expose it to a small group\nof real customers and see whether it\nfails.\n31. A/B Testing\nCompare two options to evaluate\nwhich customers prefer.\n32. Blue-Green Deployment\nGradually move everyone from old Blue\nto newer Green; can withdraw Green if\nit does not work out.\nAWS INFRASTRUCTURE &\nSECURITY - 33-38\n33. Region / AZ / Data Center\nHierarchy: Region -> Availability Zones\n-> Data Centers. Region = geographic\nAWS area; AZs are separate\nlocations/infrastructure within a Region\nand contain data-center infrastructure.",
+          "cosine_similarity": 0.41291929521916215
+        },
+        {
+          "rank": 3,
+          "document_id": 1,
+          "document_title": "AWS Data Engineering",
+          "page_number": 1,
+          "chunk_index": 0,
+          "text": "QUIZ 1 CHEAT SHEET - SIDE A - CLOUD / ARCHITECTURE / DEVOPS\nPage 1/2\nCLOUD COMPUTING - 1-7\n1. IaaS / PaaS / SaaS\nIaaS: provider =\nstorage/network/servers/VMs; customer\n= OS & above. PaaS: customer mainly\napp + browser. SaaS: customer mainly\nbrowser; provider supplies app too (e.g.,\nGmail).\n2. Benefits & Cons\n+ Pay/use; elasticity & scalability;\naccessibility/collaboration; DR/backup;\ngeo resiliency; faster deployment;\neconomies of scale; CapEx->OpEx. -\nprivacy/security; loss of control; noisy\nneighbor; Internet dependency; vendor\nlock-in; data-out cost; audit/regulatory;\nskilled staff.\n3. Cloud Native Architecture\nApp architected specifically for\nelastic + distributed cloud. Tech:\ncontainers, microservices, serverless.\nProcess: DevOps, Continuous\nDeployment.\n4.",
+          "cosine_similarity": 0.39355727395756757
+        }
+      ],
+      "metrics": {
+        "retrieval_coverage": true
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 import app.main as main_module
 from app.database import get_db
+from app.database import Base
 from app.main import app
 
 
@@ -21,6 +22,7 @@ def client(tmp_path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
         database_url,
         connect_args={"check_same_thread": False},
     )
+    Base.metadata.create_all(bind=engine)
     monkeypatch.setattr(main_module, "get_engine", lambda: engine)
 
     def override_get_db() -> Iterator[Session]:
@@ -38,11 +40,11 @@ def client(tmp_path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
 
 def test_create_and_list_documents(client: TestClient) -> None:
     document_data = {
-        "title": "Introduction to MITA",
-        "course": "MITA 101",
+        "title": "Introduction to AI",
+        "course": "AI 101",
         "semester": "Fall 2026",
         "document_type": "syllabus",
-        "filename": "mita-101-syllabus.pdf",
+        "filename": "ai-101-syllabus.pdf",
     }
 
     create_response = client.post("/documents", json=document_data)
@@ -51,6 +53,7 @@ def test_create_and_list_documents(client: TestClient) -> None:
     created_document = create_response.json()
     assert created_document["id"] == 1
     assert created_document["created_at"]
+    assert created_document["storage_path"] is None
     assert {
         key: created_document[key] for key in document_data
     } == document_data
@@ -66,7 +69,7 @@ def test_get_document(client: TestClient) -> None:
         "/documents",
         json={
             "title": "Lecture notes",
-            "course": "MITA 101",
+            "course": "AI 101",
             "semester": "Fall 2026",
             "document_type": "notes",
             "filename": "lecture-1.pdf",
@@ -91,7 +94,7 @@ def test_delete_document(client: TestClient) -> None:
         "/documents",
         json={
             "title": "Reading list",
-            "course": "MITA 101",
+            "course": "AI 101",
             "semester": "Fall 2026",
             "document_type": "reading list",
             "filename": "readings.pdf",

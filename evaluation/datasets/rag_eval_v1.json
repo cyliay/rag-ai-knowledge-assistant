@@ -1,0 +1,376 @@
+{
+  "dataset_version": "1.0.0",
+  "document": {
+    "document_id": 1,
+    "title": "AWS Data Engineering",
+    "filename": "Big_Data_Cloud_Quiz1_39_Topics_Cheat_Sheet.pdf"
+  },
+  "source_coordinate": "document_id + page_number + chunk_index; chunk_index is zero-based within the page",
+  "default_top_k": 3,
+  "questions": [
+    {
+      "id": "fact-01",
+      "category": "straightforward_factual",
+      "question": "According to the notes, what does the customer mainly manage in PaaS and SaaS?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "For PaaS, the customer mainly handles the application and browser.",
+        "For SaaS, the customer mainly uses the browser while the provider supplies the application."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 0
+        }
+      ]
+    },
+    {
+      "id": "fact-02",
+      "category": "straightforward_factual",
+      "question": "How often does the document say teams should merge for Continuous Integration, and what testing accompanies it?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Merge often, at least daily.",
+        "Use extensive regression testing."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 4
+        }
+      ]
+    },
+    {
+      "id": "fact-03",
+      "category": "straightforward_factual",
+      "question": "What does a hypervisor do, according to the virtualization section?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "It virtualizes physical hardware so multiple virtual machines can use one physical machine."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 2
+        }
+      ]
+    },
+    {
+      "id": "fact-04",
+      "category": "straightforward_factual",
+      "question": "What are the four A's of security listed in the document?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Authenticate verifies an entity.",
+        "Authorize allows access if permitted.",
+        "Account records access for billing or auditing.",
+        "Audit monitors for intrusion or misuse."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 3
+        }
+      ]
+    },
+    {
+      "id": "fact-05",
+      "category": "straightforward_factual",
+      "question": "In the shared responsibility model, what does AWS secure and what does the customer secure for IaaS?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "AWS secures the cloud infrastructure, including facilities, hardware, software, network, and virtualization.",
+        "For IaaS, customers secure items in the cloud such as guest OS patches, applications, accounts and permissions, network controls, data/encryption, and customer-installed software."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 2
+        }
+      ]
+    },
+    {
+      "id": "para-01",
+      "category": "paraphrased",
+      "question": "When might renting cloud capacity be a better fit than sizing for a fixed peak?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Cloud is appropriate when demand varies, peak demand greatly exceeds average, or demand is unknown in advance.",
+        "Batch analytics on large datasets is another stated suitable workload.",
+        "Cloud can transfer the risk of over- or under-provisioning."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 1
+        }
+      ]
+    },
+    {
+      "id": "para-02",
+      "category": "paraphrased",
+      "question": "Why might a team choose a container instead of a virtual machine for an application?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "A container packages an application and dependencies while sharing the underlying OS.",
+        "The notes describe containers as lighter/faster than VMs, with MB-scale size and fast startup.",
+        "A VM includes virtual hardware and its own guest OS and is described as GB-scale."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 2
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 3
+        }
+      ]
+    },
+    {
+      "id": "para-03",
+      "category": "paraphrased",
+      "question": "What happens after a deployment pipeline succeeds when the team has removed the manual approval step?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "The software is deployed automatically after the pipeline succeeds.",
+        "Comprehensive automated testing, monitoring, and rollback are listed as key support."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 5
+        }
+      ]
+    },
+    {
+      "id": "para-04",
+      "category": "paraphrased",
+      "question": "How does the document distinguish scaling a monolith from scaling microservices?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Monolith components are deployed and scaled together; an overloaded component may require replicating the whole application.",
+        "Small microservices can be deployed and scaled individually."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 3
+        }
+      ]
+    },
+    {
+      "id": "para-05",
+      "category": "paraphrased",
+      "question": "How do canary testing and A/B testing differ in the customer-experimentation notes?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Canary testing exposes a new version to a small group of real customers to see whether it fails.",
+        "A/B testing compares two options to evaluate which customers prefer."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 1
+        }
+      ]
+    },
+    {
+      "id": "multi-01",
+      "category": "difficult_multi_concept",
+      "question": "Trace the document's path from Agile development to deployment, including the role of the approval gate.",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Agile's frequent delivery/integration motivates CI.",
+        "CI means frequent merges (at least daily) with extensive regression testing.",
+        "Frequent integration/testing/delivery supports the sequence CI -> Delivery -> Deployment.",
+        "Continuous Delivery leaves a separate, often manual production-release decision; Continuous Deployment removes that gate and deploys automatically after pipeline success."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 4
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 5
+        }
+      ]
+    },
+    {
+      "id": "multi-02",
+      "category": "difficult_multi_concept",
+      "question": "Compare bare metal, virtual machines, and containers in terms of operating-system isolation, scale, and deployment characteristics.",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Bare metal lacks elasticity and scaling requires hardware.",
+        "VMs virtualize hardware and include their own OS/libraries; they can be added or released.",
+        "Containers virtualize the OS and package app plus dependencies; they are MB-scale, start quickly, and support component scaling."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 2
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 3
+        }
+      ]
+    },
+    {
+      "id": "multi-03",
+      "category": "difficult_multi_concept",
+      "question": "For a workload with unpredictable peaks and large batch analytics, what cloud suitability and trade-offs does the document identify?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Variable, unknown, or peak-greater-than-average demand and large-dataset batch analytics are stated cloud use cases.",
+        "Benefits include elasticity/scalability and pay/use.",
+        "Listed costs or risks include privacy/security, loss of control, internet dependency, vendor lock-in, data-out cost, audit/regulatory concerns, and skilled-staff needs."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 0
+        },
+        {
+          "document_id": 1,
+          "page_number": 1,
+          "chunk_index": 1
+        }
+      ]
+    },
+    {
+      "id": "multi-04",
+      "category": "difficult_multi_concept",
+      "question": "What scaling observation does the document attribute to the Facebook study, and which delivery practices does it connect to successful scaling?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "The notes say developers increased 20x and the codebase 50x while using continuous deployment.",
+        "The course slide connects scaling with frequent integration, automation/testing, monitoring, rapid deployment, and supporting process/organization.",
+        "The notes explicitly caution that the deck does not contain every lesson from the assigned Savor talk/paper."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 0
+        }
+      ]
+    },
+    {
+      "id": "multi-05",
+      "category": "difficult_multi_concept",
+      "question": "How do the security model's policy/mechanism concepts relate to the shared-responsibility and least-privilege guidance?",
+      "expected_answerability": "answerable",
+      "expected_facts": [
+        "Policy is the business decision about who has what access; mechanism is technology implementing policy.",
+        "For IaaS, the customer handles in-cloud controls such as accounts/permissions and data.",
+        "Least privilege means granting or using only necessary privilege and avoiding unnecessary full/root or service-admin privileges."
+      ],
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 2
+        },
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 3
+        }
+      ]
+    },
+    {
+      "id": "unsupported-01",
+      "category": "unsupported",
+      "question": "What exact processing rule does AWS use when an IAM identity policy contains both Allow and Deny statements?",
+      "expected_answerability": "unanswerable",
+      "expected_facts": [],
+      "abstention_reason": "The document explicitly says the exact IAM Allow/Deny processing rule is not contained in the uploaded decks.",
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 3
+        }
+      ]
+    },
+    {
+      "id": "unsupported-02",
+      "category": "unsupported",
+      "question": "List every detailed lesson from the assigned Savor talk or paper about Facebook's continuous-deployment practices.",
+      "expected_answerability": "unanswerable",
+      "expected_facts": [],
+      "abstention_reason": "The document explicitly limits its coverage and says it does not contain every lesson from that assigned talk/paper.",
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 0
+        }
+      ]
+    },
+    {
+      "id": "unsupported-03",
+      "category": "unsupported",
+      "question": "By what exact percentage did Facebook's use of continuous deployment reduce operating costs?",
+      "expected_answerability": "unanswerable",
+      "expected_facts": [],
+      "abstention_reason": "The Facebook passage reports developer and codebase growth, but gives no operating-cost reduction percentage.",
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 0
+        }
+      ]
+    },
+    {
+      "id": "unsupported-04",
+      "category": "unsupported",
+      "question": "Which company did this student choose for their in-class big-data presentation?",
+      "expected_answerability": "unanswerable",
+      "expected_facts": [],
+      "abstention_reason": "The document asks the reader to use their own class presentation/company case; it does not identify this student's choice.",
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 4
+        }
+      ]
+    },
+    {
+      "id": "unsupported-05",
+      "category": "unsupported",
+      "question": "Which AWS region and availability zones host the application?",
+      "expected_answerability": "unanswerable",
+      "expected_facts": [],
+      "abstention_reason": "The document defines AWS regions and availability zones but does not state where the application is hosted.",
+      "relevant_sources": [
+        {
+          "document_id": 1,
+          "page_number": 2,
+          "chunk_index": 2
+        }
+      ]
+    }
+  ]
+}

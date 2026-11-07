@@ -3,6 +3,10 @@ uvicorn
 httpx
 pytest
 SQLAlchemy
+pgvector
 psycopg[binary]
 pydantic
 python-dotenv
+PyMuPDF
+python-multipart
+groq

@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Knowledge Assistant RAG Evaluation Dataset",
+  "type": "object",
+  "required": [
+    "dataset_version",
+    "document",
+    "source_coordinate",
+    "default_top_k",
+    "questions"
+  ],
+  "properties": {
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "title",
+        "filename"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_coordinate": {
+      "type": "string"
+    },
+    "default_top_k": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/question"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "category": {
+                "const": "straightforward_factual"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "minContains": 5,
+          "maxContains": 5
+        },
+        {
+          "contains": {
+            "properties": {
+              "category": {
+                "const": "paraphrased"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "minContains": 5,
+          "maxContains": 5
+        },
+        {
+          "contains": {
+            "properties": {
+              "category": {
+                "const": "difficult_multi_concept"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "minContains": 5,
+          "maxContains": 5
+        },
+        {
+          "contains": {
+            "properties": {
+              "category": {
+                "const": "unsupported"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "minContains": 5,
+          "maxContains": 5
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "page_number",
+        "chunk_index"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chunk_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "question",
+        "expected_answerability",
+        "expected_facts",
+        "relevant_sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(fact|para|multi|unsupported)-[0-9]{2}$"
+        },
+        "category": {
+          "enum": [
+            "straightforward_factual",
+            "paraphrased",
+            "difficult_multi_concept",
+            "unsupported"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_answerability": {
+          "enum": [
+            "answerable",
+            "unanswerable"
+          ]
+        },
+        "expected_facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relevant_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "abstention_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "expected_answerability": {
+                "const": "unanswerable"
+              }
+            },
+            "required": [
+              "expected_answerability"
+            ]
+          },
+          "then": {
+            "required": [
+              "abstention_reason"
+            ],
+            "properties": {
+              "expected_facts": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "expected_facts": {
+                "minItems": 1
+              },
+              "relevant_sources": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

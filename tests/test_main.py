@@ -10,7 +10,7 @@ def test_read_root() -> None:
 
     assert response.status_code == 200
     assert response.json() == {
-        "application": "MITA AI Knowledge Assistant",
+        "application": "AI Knowledge Assistant",
         "version": "0.1.0",
     }
 
