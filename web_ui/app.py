@@ -16,7 +16,7 @@ def main() -> None:
         layout="wide",
     )
     st.sidebar.title("AI Knowledge Assistant")
-    st.sidebar.caption("Document-grounded academic assistance")
+    st.sidebar.caption("Document-grounded AI assistance")
     st.sidebar.markdown(
         "[Open retrieval evaluation dashboard](http://127.0.0.1:8501)"
     )

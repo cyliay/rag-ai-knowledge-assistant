@@ -8,78 +8,79 @@ are intentionally outside the current scope.
 ## System Architecture
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph presentation["Presentation Layer"]
-        chat["Streamlit Chat UI<br/>localhost:8502"]
-        eval["Streamlit Evaluation Dashboard<br/>localhost:8501"]
+        chat["Streamlit Chat UI<br/>Port 8502"]
+        dashboard["Streamlit Evaluation Dashboard<br/>Port 8501"]
     end
 
-    subgraph api["API & Application Layer"]
-        fastapi["FastAPI Backend<br/>localhost:8000"]
-        routes["Document, Indexing, Search,<br/>RAG, and Conversation Routes"]
-        orchestration["Conversational RAG<br/>and Conversation Memory"]
+    subgraph application["Application Layer"]
+        api["FastAPI Backend<br/>Port 8000"]
+        rag["Conversational RAG<br/>Orchestration"]
     end
 
-    subgraph rag["Document Processing & RAG Layer"]
-        upload["PDF Upload and<br/>Page Extraction"]
-        chunk["Deterministic Page Chunking"]
-        embed["MiniLM Embedding Service<br/>Docker: embeddings:8001"]
-        retrieve["Semantic Retrieval<br/>and Document Filtering"]
-        citations["Grounded Response<br/>with Source Citations"]
+    subgraph processing["AI Processing Layer"]
+        ingestion["PDF Ingestion<br/>PyMuPDF"]
+        embeddings["MiniLM Embedding<br/>Service"]
+        retrieval["Semantic Retrieval<br/>Document Filtering"]
     end
 
-    subgraph storage["Data & Vector Storage Layer"]
-        postgres[("PostgreSQL<br/>+ pgvector")]
-        records["Documents, Pages, Chunks,<br/>Conversations, Messages"]
+    subgraph persistence["Persistence Layer"]
+        database["PostgreSQL<br/>+ pgvector"]
+        files["Local PDF Storage"]
+        results["Saved Evaluation<br/>Results"]
     end
 
-    subgraph external["External AI Services"]
+    subgraph external["External AI Service"]
         groq["Groq LLM API"]
     end
 
-    chat -->|"upload PDFs, ask questions,<br/>manage conversations"| fastapi
-    eval -->|"read saved evaluation runs"| evaldata["Evaluation Results JSON"]
-    fastapi --> routes
-    routes --> upload
-    routes --> orchestration
-    upload -->|"page text"| chunk
-    chunk -->|"texts for vectors"| embed
-    embed -->|"384-dim embeddings"| postgres
-    upload -->|"PDF metadata and pages"| postgres
-    routes --> retrieve
-    retrieve -->|"filtered ranked chunks"| postgres
-    postgres -->|"conversation history"| orchestration
-    orchestration -->|"question + retrieved context"| retrieve
-    orchestration -->|"grounded prompt"| groq
-    groq -->|"answer text"| citations
-    retrieve -->|"source chunks"| citations
-    citations -->|"answer and citations"| fastapi
-    fastapi -->|"JSON responses"| chat
-    postgres --> records
-    records --> evaldata
-    evaldata --> eval
+    chat -->|"upload, index, ask,<br/>manage conversations"| api
+    dashboard -->|"read evaluation results"| results
 
-    classDef local fill:#e8f1fb,stroke:#2563eb,color:#111827
-    classDef docker fill:#e8f7ee,stroke:#16a34a,color:#111827
-    classDef externalNode fill:#fff4e5,stroke:#ea580c,color:#111827
-    class chat,eval,fastapi,routes,orchestration,upload,chunk,retrieve,citations,postgres,records,evaldata local
-    class embed docker
+    api -->|"document upload"| ingestion
+    ingestion -->|"PDF files"| files
+    ingestion -->|"pages and chunks"| embeddings
+    embeddings -->|"vectors"| database
+    ingestion -->|"document metadata<br/>and page text"| database
+
+    api -->|"questions and scopes"| rag
+    rag -->|"query embedding"| embeddings
+    embeddings -->|"query vector"| retrieval
+    retrieval -->|"ranked chunks<br/>and filters"| database
+    database -->|"conversation history"| rag
+    retrieval -->|"grounded context"| rag
+    rag -->|"grounded prompt"| groq
+    groq -->|"generated answer"| rag
+    rag -->|"answer and citations"| api
+    api -->|"chat response"| chat
+
+    database -->|"retrieval evaluation data"| results
+
+    classDef presentationNode fill:#eef4ff,stroke:#4472c4,color:#172033
+    classDef applicationNode fill:#edf8f1,stroke:#3a8f5b,color:#172033
+    classDef processingNode fill:#fff7e6,stroke:#c88719,color:#172033
+    classDef persistenceNode fill:#f3efff,stroke:#7652a8,color:#172033
+    classDef externalNode fill:#fff0f0,stroke:#c94c4c,color:#172033
+
+    class chat,dashboard presentationNode
+    class api,rag applicationNode
+    class ingestion,embeddings,retrieval processingNode
+    class database,files,results persistenceNode
     class groq externalNode
 ```
 
-The local Streamlit chat sends PDF uploads, questions, and conversation actions to
-the FastAPI backend. Uploaded PDFs are extracted page by page, chunked, embedded by
-the Dockerized MiniLM service, and persisted with metadata and vectors in PostgreSQL.
-For a question, conversational RAG loads bounded conversation history, applies the
-optional document scope, retrieves ranked chunks with pgvector, and sends grounded
-context to Groq. The response is returned with source document and page citations.
-The evaluation dashboard is a separate local Streamlit process that reads saved
-retrieval-evaluation JSON results.
+The document-ingestion flow starts in the Streamlit interface and passes through
+FastAPI to PyMuPDF extraction. Page text is chunked, embedded by the internal
+MiniLM service, and stored with document metadata, pages, chunks, and vectors in
+PostgreSQL with pgvector. Uploaded PDFs are retained in local storage.
 
-The diagram treats Streamlit and the evaluation runner as local application processes,
-the API, embedding service, and PostgreSQL as local Docker/Compose services, and Groq
-as the only external cloud API. The evaluation-results connection represents the
-implemented saved-results workflow rather than a live dashboard query to FastAPI.
+The conversational RAG flow starts with a question from the Streamlit chat UI.
+FastAPI loads bounded conversation history and the optional document scope, creates
+a query embedding, retrieves ranked chunks from pgvector, and sends grounded
+context to Groq. The generated answer returns through FastAPI with source
+document and page citations. The separate evaluation dashboard reads saved
+retrieval-evaluation results rather than calling the live chat pipeline.
 
 - **FastAPI** exposes document, indexing, search, RAG, and conversation APIs.
 - **Pydantic** validates API input and output.

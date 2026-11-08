@@ -19,7 +19,7 @@ def _document_label(document: dict[str, Any]) -> str:
 def render() -> None:
     client = get_streamlit_api_client()
     st.title("Documents")
-    st.caption("Upload course PDFs, then explicitly index them for retrieval.")
+    st.caption("Upload PDFs, then explicitly index them for retrieval.")
 
     try:
         documents = client.list_documents()
