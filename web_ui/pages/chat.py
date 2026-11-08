@@ -176,8 +176,9 @@ def _update_scope(
 
 def render() -> None:
     client = get_streamlit_api_client()
-    st.title("AI Knowledge Assistant")
-    st.caption("Ask questions about your indexed course documents.")
+    st.caption(
+        "Ask questions, explore documents, and get AI-powered answers with source citations."
+    )
 
     try:
         documents = client.list_documents()
@@ -215,9 +216,7 @@ def render() -> None:
         _render_sidebar_history(client, conversation_id)
         return
 
-    title = conversation.get("title") or f"Conversation {conversation_id}"
     _render_sidebar_history(client, conversation_id, messages)
-    st.subheader(title)
 
     document_ids = scope.get("document_ids")
     if not isinstance(document_ids, list):
@@ -230,7 +229,7 @@ def render() -> None:
 
     _render_messages(messages)
 
-    question = st.chat_input("Ask a question about your selected course documents")
+    question = st.chat_input("Ask a question about your selected documents")
     if question:
         try:
             with st.spinner("Searching your documents and preparing an answer…"):
