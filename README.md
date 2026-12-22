@@ -1,6 +1,6 @@
-# AI Knowledge Assistant
+# RAG AI Knowledge Assistant
 
-AI Knowledge Assistant is a local FastAPI and Streamlit application for indexing
+RAG AI Knowledge Assistant is a local FastAPI and Streamlit application for indexing
 course PDFs and answering questions with grounded, source-cited conversational RAG.
 It is a completed M1-M6 portfolio project; later agentic-AI and production features
 are intentionally outside the current scope.
@@ -138,6 +138,13 @@ Prerequisites:
 - Python 3.10+
 - PostgreSQL with the pgvector extension
 - Windows PowerShell, or an equivalent shell
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/cyliay/rag-ai-knowledge-assistant.git
+cd rag-ai-knowledge-assistant
+```
 
 Create and activate the virtual environment on Windows:
 
